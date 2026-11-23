@@ -2,11 +2,12 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 import assetUrl from "../../asset-url";
 
-export default function SEO({ title, desc, img }) {
+export default function SEO({ title, desc, img, isProfile = false }) {
   const router = useRouter();
   const siteUrl = "https://gauravsharma.cc";
-  const path = (router.asPath || "/").split("?")[0];
-  const canonicalUrl = `${siteUrl}${path === "/" ? "" : path}`;
+  const path = router.asPath.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  const canonicalUrl = `${siteUrl}${path}`;
+  const personId = `${siteUrl}/#gaurav-sharma`;
   const imagePath = img
     ? `/${img.replace(/^public\/?/, "").replace(/^\//, "")}`
     : "/assets/images/seo/gaurav.webp";
@@ -21,9 +22,9 @@ export default function SEO({ title, desc, img }) {
     "@graph": [
       {
         "@type": "Person",
-        "@id": `${siteUrl}/#gaurav-sharma`,
+        "@id": personId,
         name: "Gaurav Sharma",
-        url: siteUrl,
+        url: `${siteUrl}/about`,
         jobTitle: "Associate Product Manager",
         sameAs: [
           "https://www.linkedin.com/in/gauravsharma2003/",
@@ -33,18 +34,19 @@ export default function SEO({ title, desc, img }) {
         alumniOf: "Guru Gobind Singh Indraprastha University",
       },
       {
-        "@type": "WebPage",
+        "@type": isProfile ? "ProfilePage" : "WebPage",
         "@id": canonicalUrl,
         url: canonicalUrl,
         name: title,
         description,
         isPartOf: { "@id": `${siteUrl}/#website` },
+        ...(isProfile && { mainEntity: { "@id": personId } }),
       },
       {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
         name: "Gaurav Sharma",
-        url: siteUrl,
+        url: `${siteUrl}/`,
       },
     ],
   };

@@ -8,8 +8,8 @@ export default function Page({ project, randomProject }) {
   return (
     <div className="h-fit w-full">
       <SEO
-        title={`${project.title} / Projects / Gaurav`}
-        desc={`${project.miniDesc} / Projects / Gaurav`}
+        title={`${project.title} | Gaurav Sharma`}
+        desc={project.miniDesc}
         img={project.seoimg}
       />
       <Animatify>

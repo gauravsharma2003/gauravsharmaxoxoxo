@@ -15,6 +15,7 @@ export default function About() {
         title="About Gaurav Sharma | Associate Product Manager at Paytm"
         desc="Gaurav Sharma is an Associate Product Manager at Paytm with two years of product experience across Paytm and Times Internet. B.Tech in Information Technology, completed in 2026."
         img="public/assets/images/seo/about.webp"
+        isProfile
       />
       <Animatify>
         <div className="px-6 sm:px-10 md:px-20 lg:px-32 pb-12 pt-16 md:pt-24">

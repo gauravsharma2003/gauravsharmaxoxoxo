@@ -11,6 +11,7 @@ const versions = {};
 async function visit(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+    if (entry.name.startsWith(".")) continue;
     const filename = path.join(directory, entry.name);
     if (entry.isDirectory()) {
       await visit(filename);

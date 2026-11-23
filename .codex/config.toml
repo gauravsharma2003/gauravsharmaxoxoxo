@@ -1,0 +1,8 @@
+[mcp_servers.aiseotracker]
+url = "https://aiseotracker.com/api/agent/mcp"
+
+[mcp_servers.scribiz]
+url = "https://scribiz.com/mcp"
+
+[mcp_servers.awesome-tools]
+url = "https://awesome.tools/mcp"
