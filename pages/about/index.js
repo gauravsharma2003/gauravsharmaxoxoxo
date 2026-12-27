@@ -37,7 +37,7 @@ export default function About() {
       </section>
       <section className="sec orange" data-color="orange">
         <h2>Small apps</h2>
-        <p>I still love to program in my free time. The best projects start with something small that bothers me, and end with <Mark>an app that makes the day easier.</Mark></p>
+        <p>I still love to program in my free time. It usually starts with something small that bothers me. <Mark>Then I build an app for it.</Mark></p>
         <Go href="/projects">See the apps I&apos;ve built</Go>
       </section>
     </main>

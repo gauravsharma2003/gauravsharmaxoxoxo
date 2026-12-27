@@ -25,10 +25,10 @@ const caseStudies = [
       "The news tells you what happened today. If you love geopolitics, you also want to know where a conflict began, who is involved, and how it got here. That can take a lot of open tabs.",
     approach: [
       "Made each conflict a dot on the map. Pick one, and you can trace it back to its origin: who is involved, and how, when and where it happened.",
-      "Designed AI agents that detect conflicts in real time, sort them by type, and sum up each event.",
-      "Showed how sure we are. Each live event counts its sources, on a scale from unverified to confirmed.",
+      "Designed AI agents that detect new conflicts, sort them by type, and sum up each event.",
+      "Showed how sure we are. Each live event shows how many sources it has, on a scale from unverified to confirmed.",
       "Added layers for live events, trade routes, military activity and gas pipelines, so readers can see what else is going on around a conflict.",
-      "Made it run by itself. Scheduled jobs updated the map, on a low-cost grounding layer, so nobody had to do it by hand.",
+      "Made it run by itself, with scheduled jobs and a low-cost grounding layer, so nobody had to update the map by hand.",
     ],
     learnings:
       "Build it for the people who care the most. Geopolitics fans stayed: they spent 2.5 times as long with Defence HQ as readers spend with a normal article.",
@@ -51,13 +51,14 @@ const caseStudies = [
     challenge:
       "A daily game only works if people finish it, and then want the next one. We lost most of them on the way. My job was to learn where they dropped off, and to make it easier to stay.",
     approach: [
-      "Followed the data step by step to find the biggest leaks.",
-      "Changed the UI and the UX across the games, with new games and simpler navigation.",
-      "Created a widget that made it easier to get into a game.",
-      "Smoothed the whole loop: play, finish, and come back for the next one.",
+      "Followed the data step by step, and found the two biggest leaks: the games listing page, and the congrats screen after a game.",
+      "Polished the games listing page, down to a single pixel that caused a problem.",
+      "Took back 10 pixels of wasted space on the congrats screen, and used it for widgets that gave people a reason to play again.",
+      "Added new games, simpler navigation, and a widget that made it easier to get into a game.",
+      "Brought in new players last, when the leaks were fixed.",
     ],
     learnings:
-      "I stopped asking for “more engagement” and started asking where people drop off. That question gave us things to fix.",
+      "Fix the leaks before you bring in new people, or they'll leave through the same gaps. And look closely: sometimes the problem is a single pixel.",
   },
   {
     slug: "how-people-book-flights",
@@ -71,22 +72,23 @@ const caseStudies = [
     role: "Associate Product Manager, Paytm",
     fares: true,
     outcome:
-      "Often, the winner is not the cheapest site. It's the cheapest one that people trust.",
+      "People often pick the cheapest site that they trust, even when another one costs less.",
     headings: ["The question", "What I heard"],
     challenge:
       "Many people open Paytm every day to pay. Would they also book a flight there? In September 2026, I talked to three people who travel several times a year, and asked how they plan and book.",
     approach: [
       "Price comes first. People start with an app they know, then check the price in several others.",
-      "Trust decides. A site they don't know can be much cheaper and still lose.",
+      "Trust decides. A site they don't know can be much cheaper and still lose. One person would pay up to ₹5,000 more to book with an app they know.",
       "Trips abroad raise the bar. People look harder at baggage, meals and timing, and take fewer risks.",
-      "One good trip changes a lot. A longtime Paytm user made a first flight booking, it went well, and now they look there first.",
+      "One good trip changes a lot. An offer brought a longtime Paytm user to a first flight booking. It went well, and now they look there first.",
     ],
     learnings: [
+      ["In news, trust comes first. In flights, price does, but trust has the last word.", "At the Times of India, trust was the first thing that mattered. Once people's own money is involved, even loyal users compare, because it calms them before they pay."],
       ["Trust belongs to a task, not to a brand.", "People trust Paytm with their money every day, but that trust doesn't carry over to a flight by itself. Travel has to earn its own."],
       ["Design is a sign of trust.", "One person was clear: a booking page must not look shady. A clean, honest screen tells people that their money is safe."],
-      ["People compare to calm a doubt, not only to save money.", "They check other apps even when they like the first one. Answer the doubt on the page, and they have less reason to leave."],
-      ["An offer gets people to try. One good trip gets them to stay.", "That makes the first booking worth far more than its price."],
     ],
+    changed:
+      "Price still brings people in. But the first booking matters just as much: it has to be easy and feel safe, because that's what brings people back. Once they trust us, price comes second.",
   },
   {
     slug: "whos-that-ipl-game",
@@ -131,7 +133,7 @@ const caseStudies = [
       "Games could easily have stayed a nice extra. We wanted something we could rely on to bring people back, which meant measuring retention and engagement the whole way through.",
     approach: [
       "Owned the games vertical on the TOI App, and kept improving launches, the funnel and the experience.",
-      "Set up tracking with Google Analytics 4 and Microsoft Clarity, so drop-offs had nowhere to hide.",
+      "Set up tracking with Google Analytics 4 and Microsoft Clarity, so we could see where people left.",
       "Combined competitor analysis and user research with constant experiments.",
     ],
     learnings:

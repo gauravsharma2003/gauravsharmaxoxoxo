@@ -8,7 +8,7 @@ const projectData = [
     img: assetUrl("/assets/images/projects/wavify.webp"),
     link: "wavify",
     tech: ["Swift", "SwiftUI", "SwiftData", "AVFoundation", "Accelerate", "WidgetKit"],
-    desc: "Wavify is a native app that learns from what you play and like. What it learns stays on your phone. There are widgets, an equalizer and a sleep timer too, but the part I like most is what happens between two songs.",
+    desc: "Wavify is a native app that learns from what you play and like. What it learns stays on your phone. There are widgets, an equaliser and a sleep timer too, but the part I like most is what happens between two songs.",
     alt: "Wavify plays one song on an iPhone and another on an iPad",
     sections: [
       {
@@ -44,7 +44,7 @@ const projectData = [
       },
       {
         title: "How it decides",
-        text: "Some high cloud is good news, because it catches the color. Low cloud is bad news, because it hides the horizon. Skying weighs both, adds the visibility, rain and humidity around sunset, and turns it all into one number. It's a forecast, not a promise. The sky has the final word.",
+        text: "Some high cloud is good news, because it catches the colour. Low cloud is bad news, because it hides the horizon. Skying weighs both, adds the visibility, rain and humidity around sunset, and turns it all into one number. It's a forecast, so it can be wrong.",
         img: assetUrl("/assets/images/projects/skying-week.webp"),
         alt: "A score for each of the next seven sunsets, with the cloud, visibility and rain behind today's score",
       },

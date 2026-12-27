@@ -20,7 +20,7 @@ export default function CaseStudy({ study, nextStudy }) {
           <Link href="/case-studies" prefetch={false}><a className="up">All case studies</a></Link>
           <h1>{study.title}</h1>
           <p>{study.summary}</p>
-          {study.funnel ? <FunnelBar {...study.funnel} /> : study.metric && <p className="big">{study.metric}</p>}
+          {study.funnel ? <FunnelBar {...study.funnel} /> : study.metric && !study.proof && <p className="big">{study.metric}</p>}
           {study.proof ? <Proof {...study.proof}>{study.outcome}</Proof> : !study.funnel && <p><b>{study.outcome}</b></p>}
           {study.jersey && <Jersey />}
           {study.fares && <Fares />}
@@ -48,6 +48,13 @@ export default function CaseStudy({ study, nextStudy }) {
             {Array.isArray(study.learnings)
               ? <ul className="points">{study.learnings.map(([insight, why]) => <li key={insight}><b>{insight}</b> {why}</li>)}</ul>
               : <p>{study.learnings}</p>}
+            {!study.changed && next}
+          </section>
+        )}
+        {study.changed && (
+          <section className="sec role green" data-color="green">
+            <h2>What it changed</h2>
+            <p>{study.changed}</p>
             {next}
           </section>
         )}

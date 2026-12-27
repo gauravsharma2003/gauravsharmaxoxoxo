@@ -11,7 +11,7 @@ const Cases = () => (
 );
 
 // Three working days of eight hours, and 20 minutes on the same scale.
-const Days = () => <div className="days" aria-hidden="true">Before<i /><i /><i />Now<b>20 minutes</b></div>;
+const Days = () => <div className="days" aria-hidden="true">Before<i /><i /><i />After<b>20 minutes</b></div>;
 
 // Two months, and seven days on the same scale.
 const Pace = () => <div className="days" aria-hidden="true">The estimate<i />The real time<b style={{ "--w": "11.7%" }}>7 days</b></div>;

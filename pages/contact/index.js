@@ -37,7 +37,7 @@ export default function Contact() {
       ) : (
         <section className="sec hero pink" data-color="pink">
           <h1>Let&apos;s talk</h1>
-          <p>Tell me what you&apos;re building, who you&apos;re hiring, or what you&apos;re stuck on. <Mark>There&apos;s no wrong reason to say hello.</Mark></p>
+          <p>Tell me what you&apos;re building, who you&apos;re hiring, or what you&apos;re stuck on. <Mark>Or just say hello.</Mark></p>
           <form ref={form} onSubmit={submit} action="https://formspree.io/f/mpwazwgr" method="POST">
             <label htmlFor="email">Your email</label>
             <input id="email" type="email" name="email" autoComplete="email" placeholder="you@example.com" spellCheck={false} required aria-invalid={isWrong("email")} aria-describedby="email-error" />
