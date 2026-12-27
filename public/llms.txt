@@ -1,6 +1,6 @@
 # Gaurav Sharma
 
-> Portfolio of Gaurav Sharma, an Associate Product Manager at Paytm building voice AI agents, personalisation, natural language search, AI content pipelines and MCP servers for travel booking, with previous product experience at Times Internet. When needed, he also works as a forward deployed engineer and builds the version that goes live, at both companies. Based in Delhi, India.
+> Portfolio of Gaurav Sharma, an Associate Product Manager at Paytm. He owns the roadmap, requirements, UX and AI evals for Checkin, a voice AI travel app in development, and is building personalisation, natural language search, AI content pipelines and MCP servers for travel booking. He has almost two and a half years of product experience, including Times Internet. When needed, he also works as a forward deployed engineer and builds the version that goes live, as he did at Times Internet. Based in Delhi, India.
 
 This site presents Gaurav's product experience, selected product-management case studies, software projects, resume, and contact information. The case studies describe his work and outcomes; project pages describe personal and portfolio software projects.
 
@@ -14,7 +14,7 @@ This site presents Gaurav's product experience, selected product-management case
 ## Case studies
 
 - [Defence HQ](https://gauravsharma.cc/case-studies/defence-hq): An AI platform for The Times of India that detects conflicts around the world and shows them on a live map. Gaurav built it in three days and it was live in seven; the first estimate was two months. Engagement time was 2.5 times that of a normal article.
-- [TOI App Games Funnel Optimisation](https://gauravsharma.cc/case-studies/toi-app-games-funnel-optimization): Bringing more players back to the daily game in the Times of India App, from 18% to 65% in eight months.
+- [TOI App Games Funnel Optimisation](https://gauravsharma.cc/case-studies/toi-app-games-funnel-optimization): Bringing more players back to the daily game in the Times of India App, from 18% to 65% in eight months. The decision was to fix the leaks first and bring in new players last.
 - [Price or Trust? How People Book Flights](https://gauravsharma.cc/case-studies/how-people-book-flights): What three user interviews at Paytm showed about choosing where to book a flight.
 - [Who's That, an IPL Game That Failed](https://gauravsharma.cc/case-studies/whos-that-ipl-game): A rushed cricket game that players did not enjoy, and what the team learned.
 - [Consumer App Retention Through Interactive Content](https://gauravsharma.cc/case-studies/consumer-app-retention): Retention work using interactive content, funnel design, UX improvements, and analytics.

@@ -20,11 +20,11 @@ export default function CaseStudy({ study, nextStudy }) {
           <Link href="/case-studies" prefetch={false}><a className="up">All case studies</a></Link>
           <h1>{study.title}</h1>
           <p>{study.summary}</p>
+          <p className="mine"><b>My role:</b> {study.role}</p>
           {study.funnel ? <FunnelBar {...study.funnel} /> : study.metric && !study.proof && <p className="big">{study.metric}</p>}
           {study.proof ? <Proof {...study.proof}>{study.outcome}</Proof> : !study.funnel && <p><b>{study.outcome}</b></p>}
           {study.jersey && <Jersey />}
           {study.fares && <Fares />}
-          <p className="note">My role: {study.role}</p>
           {study.link && <Go href={study.link.href}>{study.link.label}</Go>}
           {study.image && (
             <>
@@ -37,6 +37,13 @@ export default function CaseStudy({ study, nextStudy }) {
           <h2>{problem}</h2>
           <p>{study.challenge}</p>
         </section>
+        {study.decision && (
+          <section className="sec role green" data-color="green">
+            <h2>The decision</h2>
+            <p className="call">{study.decision[0]}</p>
+            <p>{study.decision[1]}</p>
+          </section>
+        )}
         <section className="sec role green" data-color="green">
           <h2>{work}</h2>
           <ul className="points">{study.approach.map((item) => <li key={item}>{item}</li>)}</ul>

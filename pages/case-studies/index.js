@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SEO from "../../components/SEO";
 import Mark from "../../components/Mark";
+import { Arrow } from "../../components/Go";
 import { Shirt } from "../../components/Jersey";
 import { FarePair } from "../../components/Fares";
 import assetUrl from "../../asset-url";
@@ -8,7 +9,7 @@ import caseStudies from "../../case-study-data";
 
 const Tiles = ({ studies, Title }) => (
   <div className="tiles">
-    {studies.map(({ slug, picture, image, jersey, fares, metric, funnel, title, summary }) => (
+    {studies.map(({ slug, picture, image, jersey, fares, metric, funnel, title, tile, summary }) => (
       <Link href={`/case-studies/${slug}`} key={slug} prefetch={false}>
         <a className="tile">
           {picture && <><img src={assetUrl(picture)} width="1600" height="1000" alt={image.alt} /><small className="credit">{image.credit}</small></>}
@@ -16,8 +17,8 @@ const Tiles = ({ studies, Title }) => (
           {fares && <FarePair />}
           {metric && <strong>{metric.replace(" → ", " to ")}</strong>}
           {funnel && <i className="meter" style={{ "--from": funnel.from, "--to": funnel.to }} />}
-          <Title>{title}</Title>
-          <p>{summary}</p>
+          <Title>{title}{"\u00a0"}<Arrow /></Title>
+          <p>{tile || summary}</p>
         </a>
       </Link>
     ))}
@@ -38,7 +39,7 @@ export default function CaseStudies() {
       </section>
       <section className="sec green" data-color="green">
         <h2>Bigger team projects</h2>
-        <p>Larger changes to the Times of India App, made together with other teams.</p>
+        <p>Larger changes at Times Internet, made together with other teams.</p>
         <Tiles studies={caseStudies.slice(5)} Title="h3" />
       </section>
     </main>

@@ -15,6 +15,7 @@ export default function Skies() {
   const [open, setOpen] = useState(0);
   useSeen(ref);
   return (
+    <>
     <div className="skies" ref={ref} role="group" aria-label="My photos of the sky">
       {photos.map(({ name, x, alt }, index) => (
         <button
@@ -29,5 +30,7 @@ export default function Skies() {
         </button>
       ))}
     </div>
+    <p className="note">Tap a photo to open it.</p>
+    </>
   );
 }

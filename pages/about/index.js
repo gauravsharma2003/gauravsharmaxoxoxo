@@ -19,7 +19,7 @@ export default function About() {
       </section>
       <section className="sec blue" data-color="blue">
         <h2>What I&apos;m like to work with</h2>
-        <p>I ask a lot of questions, mostly &ldquo;who is this for?&rdquo; and &ldquo;how will we know it worked?&rdquo; I like to <Mark>look at the data before I have an opinion,</Mark> and I&apos;m happy to change that opinion when the data does.</p>
+        <p>I ask a lot of questions, mostly &ldquo;who is this for?&rdquo; and &ldquo;how will we know it worked?&rdquo; I like to <Mark>look at the data early,</Mark> and if it says I&apos;m wrong, I change my mind.</p>
         <p>I&apos;m also easy to reach. Send me a message, and I&apos;ll get back to you.</p>
         <Go href="/experience">See my full experience</Go>
       </section>
@@ -30,7 +30,7 @@ export default function About() {
       </section>
       <section className="sec blue" data-color="blue">
         <h2>Clouds</h2>
-        <p>I take a lot of pictures of clouds. <Mark>This one looked back at me.</Mark></p>
+        <p>I keep taking pictures of clouds. <Mark>This one looked back at me.</Mark></p>
         <img className="photo" src={assetUrl("/assets/images/skies/eyes.webp")} width="1200" height="750" alt="Two orange gaps in dark evening clouds look like a pair of eyes" loading="lazy" decoding="async" />
         <p>I also built Skying, an app that tells me when the next good sky is coming.</p>
         <Go href="/projects/skying">See how Skying knows</Go>

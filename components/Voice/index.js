@@ -9,7 +9,7 @@ const icons = {
 };
 
 const trips = [
-  { say: "Get me to Goa on Friday morning. Window seat, please.", ask: "There's a flight at 8:10 with a window seat, for ₹5,400. Shall I book it?", by: "flight", to: "Goa", facts: ["Friday, 8:10", "Seat 14A"] },
+  { say: "Get me to Goa on Friday morning. Window seat, please.", ask: "The cheapest morning flight with a window seat leaves at 8:10 and lands at Mopa. It's ₹5,400 in total. Shall I book it?", by: "flight", to: "Goa", facts: ["Friday, 8:10", "Seat 14A"] },
   { say: "Two of us, by train to Jaipur, tomorrow after lunch.", ask: "The 14:05 has two seats together, for ₹1,640. Shall I book them?", by: "train", to: "Jaipur", facts: ["Tomorrow, 14:05", "2 seats"] },
   { say: "A night bus to Rishikesh on Saturday. Just me.", ask: "One leaves at 22:30, for ₹950. Shall I book it?", by: "bus", to: "Rishikesh", facts: ["Saturday, 22:30", "1 seat"] },
 ];
@@ -41,7 +41,7 @@ export default function Voice() {
         </div>
       </div>
       <div className="under talk-under">
-        <button type="button" onClick={() => setIndex((index + 1) % trips.length)}>Say something else</button>
+        <button type="button" onClick={() => setIndex((index + 1) % trips.length)}>Try another trip</button>
       </div>
       <p className="note">An illustration, with trips and prices that I made up. The app is still in development.</p>
     </>

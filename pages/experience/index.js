@@ -15,13 +15,12 @@ export default function Experience() {
       />
       <section className="sec hero blue" data-color="blue">
         <h1>My experience, so far</h1>
-        <p>From intern at Times Internet to <Mark>AI agents that book travel by voice</Mark> at Paytm.</p>
+        <p>I started as an intern at Times Internet. Now, at Paytm, I own the roadmap for an app where <Mark>an AI agent books your trip by voice.</Mark></p>
         <CareerPath />
-        <p>When a team needs it, I also work as a forward deployed engineer: I build the final version myself, and it goes live.</p>
         <Go href={assetUrl("/assets/resume/Gaurav.pdf")} download="Gaurav-Sharma-Resume.pdf">Download my resume (PDF)</Go>
       </section>
 
-      {experienceData.map(({ id, icon, iconSize, organization, position, date, about, number, result, intro, picture, points, website, links = [] }, index) => (
+      {experienceData.map(({ id, icon, iconSize, organization, position, date, lead, about, number, result, intro, picture, points, website, links = [] }, index) => (
         <section className="sec role blue" data-color="blue" key={id} id={id}>
           {organization !== experienceData[index - 1]?.organization && (
             <a className={organization === "Paytm" ? "logo full" : "logo"} href={website} target="_blank" rel="noopener">
@@ -30,9 +29,10 @@ export default function Experience() {
           )}
           <h2>{position}, {organization}</h2>
           <p className="note">{date}</p>
+          {lead && <p>{lead}</p>}
           <p className="big">{about && <small>About </small>}{number}</p>
           <p className="result">{result}</p>
-          <p>{intro}</p>
+          {intro && <p>{intro}</p>}
           {picture && (
             <Link href={picture.href} prefetch={false}>
               <a className="shot"><img className="photo" src={assetUrl(picture.src)} width="1600" height="1000" alt={picture.alt} loading="lazy" decoding="async" /><small className="credit">{picture.credit}</small></a>
@@ -45,11 +45,11 @@ export default function Experience() {
 
       <section className="sec blue" data-color="blue">
         <h2>Education</h2>
-        <p>B.Tech in Information Technology, Guru Gobind Singh Indraprastha University, 2022 to 2026. I also led my college&apos;s innovation council, for students who had an idea and needed a first step.</p>
+        <p>B.Tech in Information Technology, Guru Gobind Singh Indraprastha University, 2022 to 2026. I started in product in July 2024, while I was still studying. I also led my college&apos;s innovation council, for students who had an idea and needed a first step.</p>
       </section>
       <section className="sec blue" data-color="blue">
         <h2>Awards and nice moments</h2>
-        <p>In November 2026, I got the <Mark>Rising Star award</Mark> at Paytm Travel. The note says that my &ldquo;agility and hands-on problem-solving&rdquo; help me &ldquo;turn insights into execution.&rdquo;</p>
+        <p>In November 2026, I got the <Mark>Rising Star Award</Mark> at Paytm Travel. The note says that my &ldquo;agility and hands-on problem-solving&rdquo; help me &ldquo;turn insights into execution.&rdquo;</p>
         <img className="photo" src={assetUrl("/assets/images/rising-star-paytm.webp")} width="1200" height="997" loading="lazy" decoding="async" alt="Paytm Rising Star award card for Gaurav Sharma, Associate Product Manager, with his photo and a short note about his work" />
         <ul className="points">
           <li>An earlier Rising Star Award, at The Times of India, 2024</li>
@@ -59,7 +59,7 @@ export default function Experience() {
       </section>
       <section className="sec blue" data-color="blue">
         <h2>Tools I reach for</h2>
-        <p><Mark>Claude Code,</Mark> when it&apos;s quicker to build the idea than to explain it. MCPs, to connect AI agents to the tools they need. Langfuse, to see what an agent really did, and Cekura, to test it before people talk to it.</p>
+        <p><Mark>Claude Code,</Mark> when it&apos;s quicker to build the idea than to explain it. MCP servers, to connect AI agents to the tools they need. Langfuse, to see what an agent really did, and Cekura, to test it before people talk to it.</p>
         <p>For answers: SQL, GA4, Metabase, Looker Studio and Microsoft Clarity. To get everyone on the same page: Figma and Jira.</p>
         <Go href="/case-studies">Read my case studies</Go>
       </section>

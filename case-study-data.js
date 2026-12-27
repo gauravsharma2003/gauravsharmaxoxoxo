@@ -1,14 +1,44 @@
 const caseStudies = [
   {
+    slug: "toi-app-games-funnel-optimization",
+    category: "Engagement · Funnel design",
+    tile: "Most players didn't come back. We fixed the leaks first and brought in new players last, so growth had to wait.",
+    decision: ["Fix the leaks first. Bring in new players last.", "It meant that growth had to wait."],
+    metric: "18% → 65%",
+    funnel: { from: 18, to: 65, label: "Players who finish the daily game and come back the next day" },
+    metricLabel: "Players who finish the daily game and come back the next day",
+    title: "TOI App Games Funnel Optimisation",
+    metaTitle: "TOI App Games Funnel Optimisation Case Study | Gaurav Sharma",
+    metaDescription:
+      "How Gaurav Sharma used data and UX changes to bring more players back to the daily game in the Times of India App: from 18% to 65% in eight months.",
+    summary:
+      "People tried the games in the Times of India App. Most of them didn't come back.",
+    role: "I found where players dropped off, and made it easier to stay, as Associate Product Consultant at Times Internet",
+    outcome:
+      "Players who finish the daily game and come back the next day went from 18% to 65% in eight months.",
+    challenge:
+      "A daily game only works if people finish it, and then want the next one. We lost most of them on the way.",
+    approach: [
+      "Followed the data step by step, and found the two biggest leaks: the games listing page, and the congrats screen after a game.",
+      "Polished the games listing page, down to a single pixel that caused a problem.",
+      "Removed 10 pixels of wasted space on the congrats screen, so that there was room for widgets that give people a reason to play again.",
+      "Added new games, simpler navigation, and a widget that made it easier to get into a game.",
+      "Brought in new players when the leaks were fixed.",
+    ],
+    learnings:
+      "New people leave through the same gaps as the ones before them. So fix the small things before you bring in more people.",
+  },
+  {
     slug: "defence-hq",
     category: "AI product · Built end to end",
+    decision: ["Build it myself, instead of waiting two months.", "I also made it run by itself, so nobody had to update the map by hand."],
     title: "Defence HQ, a Live Map of World Conflicts",
     metaTitle: "Defence HQ AI Product Case Study | Gaurav Sharma",
     metaDescription:
       "How Gaurav Sharma built Defence HQ, a live map of world conflicts for The Times of India, in three days. The first estimate was two months.",
     summary:
-      "For people who love geopolitics: the world's conflicts, as dots on one map.",
-    role: "Associate Product Consultant, Times Internet",
+      "For people who love geopolitics: the world's conflicts, all on one map.",
+    role: "I owned it end to end, as Associate Product Consultant at Times Internet",
     link: { href: "https://timesofindia.indiatimes.com/defence/war-room", label: "See Defence HQ live" },
     picture: "/assets/images/defence-hq-tile.webp",
     image: {
@@ -29,68 +59,41 @@ const caseStudies = [
       "Designed AI agents that detect new conflicts, sort them by type, and sum up each event.",
       "Showed how sure we are. Each live event shows how many sources it has, on a scale from unverified to confirmed.",
       "Added layers for live events, trade routes, military activity and gas pipelines, so readers can see what else is going on around a conflict.",
-      "Made it run by itself, with scheduled jobs and a low-cost grounding layer, so nobody had to update the map by hand.",
+      "Kept it cheap to run, with scheduled jobs and a low-cost grounding layer.",
     ],
     learnings:
       "Build it for the people who care the most. Geopolitics fans stayed: they spent 2.5 times as long with Defence HQ as readers spend with a normal article.",
   },
   {
-    slug: "toi-app-games-funnel-optimization",
-    category: "Engagement · Funnel design",
-    metric: "18% → 65%",
-    funnel: { from: 18, to: 65, label: "Players who finish the daily game and come back the next day" },
-    metricLabel: "Players who finish the daily game and come back the next day",
-    title: "TOI App Games Funnel Optimisation",
-    metaTitle: "TOI App Games Funnel Optimisation Case Study | Gaurav Sharma",
-    metaDescription:
-      "How Gaurav Sharma used data and UX changes to bring more players back to the daily game in the Times of India App: from 18% to 65% in eight months.",
-    summary:
-      "People tried the games in the Times of India App. Most of them didn't come back.",
-    role: "Associate Product Consultant, Times Internet",
-    outcome:
-      "Players who finish the daily game and come back the next day went from 18% to 65% in eight months.",
-    challenge:
-      "A daily game only works if people finish it, and then want the next one. We lost most of them on the way. My job was to learn where they dropped off, and to make it easier to stay.",
-    approach: [
-      "Followed the data step by step, and found the two biggest leaks: the games listing page, and the congrats screen after a game.",
-      "Polished the games listing page, down to a single pixel that caused a problem.",
-      "Took back 10 pixels of wasted space on the congrats screen, and used it for widgets that gave people a reason to play again.",
-      "Added new games, simpler navigation, and a widget that made it easier to get into a game.",
-      "Brought in new players last, when the leaks were fixed.",
-    ],
-    learnings:
-      "Fix the leaks before you bring in new people, or they'll leave through the same gaps. And look closely: sometimes the problem is a single pixel.",
-  },
-  {
     slug: "how-people-book-flights",
     category: "User research · Travel",
-    title: "Price or Trust? How People Book Flights",
+    title: "Price or Trust? How\u00a0People Book Flights",
     metaTitle: "Price or Trust? How People Book Flights | Gaurav Sharma",
     metaDescription:
       "What Gaurav Sharma heard in user interviews at Paytm about booking flights: price comes first, but trust decides, most of all for trips abroad.",
     summary:
       "I asked three people who travel a lot how they choose where to book a flight.",
-    role: "Associate Product Manager, Paytm",
+    role: "I ran the interviews, as Associate Product Manager at Paytm",
     fares: true,
     outcome:
-      "People often pick the cheapest site that they trust, even when another one costs less.",
+      "The travellers I met want the lowest price, but only from a site they trust.",
     headings: ["The question", "What I heard"],
     challenge:
       "Many people open Paytm every day to pay. Would they also book a flight there? In September 2026, I talked to three people who travel several times a year, and asked how they plan and book.",
     approach: [
-      "Price comes first. People start with an app they know, then check the price in several others.",
+      "Price drives the search. People open an app they know, then check the price in several others.",
       "Trust decides. A site they don't know can be much cheaper and still lose. One person would pay up to ₹5,000 more to book with an app they know.",
       "Trips abroad raise the bar. People look harder at baggage, meals and timing, and take fewer risks.",
       "One good trip changes a lot. An offer brought a longtime Paytm user to a first flight booking. It went well, and now they look there first.",
     ],
     learnings: [
-      ["In news, trust comes first. In flights, price does, but trust has the last word.", "At the Times of India, trust was the first thing that mattered. Once people's own money is involved, even loyal users compare, because it calms them before they pay."],
-      ["Trust belongs to a task, not to a brand.", "People trust Paytm with their money every day, but that trust doesn't carry over to a flight by itself. Travel has to earn its own."],
-      ["Design is a sign of trust.", "One person was clear: a booking page must not look shady. A clean, honest screen tells people that their money is safe."],
+      ["In news, trust comes first. In flights, price does, but trust has the last word.", "The travellers I met open an app they know, and still compare prices. I think it calms them before they pay."],
+      ["Trust belongs to a task, not to a brand.", "People trust Paytm with their money every day. A flight has to earn that trust again."],
+      ["Design can earn trust.", "One person was clear: a booking page must not look shady. So a clean, honest screen is worth the work."],
     ],
     meaning: {
       title: "What it means for Paytm Travel",
-      text: "Price still brings people in. But the first booking matters just as much: it has to be easy and feel safe, because that's what brings people back. Once people trust us, they'll still compare, but they'll start with us.",
+      text: "Get the first booking right, before anything else. Price brings people in, and a good first trip brings them back, so that booking has to be easy and feel safe. The aim: people still compare, but they start with us. And trust is tested again after the booking, for example when a flight is disrupted. There, the automation that I built takes care of the ticket, and updates the traveller by email and WhatsApp.",
     },
   },
   {
@@ -116,7 +119,7 @@ const caseStudies = [
       "It was hard on us too. Making a new one for every day took a lot of work.",
     ],
     learnings:
-      "A daily game has to be easy to enjoy, and easy for the team to make again tomorrow. This one was neither. We should have asked a few players before we built it.",
+      "A daily game has to be easy to enjoy, and easy for the team to make again tomorrow. This one was neither. And we could have known: a colour, a number and a few players were all we needed to test the idea before we built it.",
   },
   {
     slug: "consumer-app-retention",
@@ -137,7 +140,7 @@ const caseStudies = [
     approach: [
       "Owned the games vertical on the TOI App, and kept improving launches, the funnel and the experience.",
       "Set up tracking with Google Analytics 4 and Microsoft Clarity, so we could see where people left.",
-      "Combined competitor analysis and user research with constant experiments.",
+      "Studied competitors and users, and kept running experiments.",
     ],
     learnings:
       "Set up the tracking before the experiments. Without it, we would have been guessing why people leave.",
@@ -153,9 +156,9 @@ const caseStudies = [
       "Helping readers find their story faster on a very busy front page.",
     role: "Associate Product Consultant, then Associate Product Manager, Times Internet",
     outcome:
-      "I helped shape the TOI App homepage redesign, with a clearer hierarchy, more personalisation and easier discovery.",
+      "I helped shape the TOI App homepage redesign, with a clearer order, more stories picked for each reader, and an easier way to find the rest.",
     challenge:
-      "The homepage of a big news app has to work for a lot of people at once: readers in a hurry, editors with priorities, and a design that still has to make sense.",
+      "The homepage of a big news app has to work for a lot of people at once: readers in a hurry, and editors with priorities. And the page still has to make sense.",
     approach: [
       "Worked through the redesign with editorial, engineering, design and business.",
       "Pushed for a stronger hierarchy and more useful ways to discover stories.",
@@ -175,9 +178,9 @@ const caseStudies = [
       "Turning what readers do into stories they are more likely to care about.",
     role: "Associate Product Consultant, then Associate Product Manager, Times Internet",
     outcome:
-      "I helped turn news personalisation into a working routine across ML, engineering, design and editorial.",
+      "I helped turn news personalisation into a working routine across ML, engineering, design and editorial, and led this work as Associate Product Manager.",
     challenge:
-      "Personalisation only helps when reader behaviour, editors' judgement and product delivery work together, day after day.",
+      "Every day, we had to fit together what readers did, what editors thought, and what we could deliver.",
     approach: [
       "Worked closely with ML, engineering, design and editorial.",
       "Translated editorial and business goals into clear product requirements.",
@@ -199,14 +202,14 @@ const caseStudies = [
     outcome:
       "ET Markets became part of the TOI App, with editorial, engineering and business working from one plan.",
     challenge:
-      "Adding a specialist product to a large news app takes more than a new tab. The people behind the content, the product and the business all need the same plan.",
+      "A specialist product had to fit inside a large news app. The people behind the content, the product and the business all needed the same plan.",
     approach: [
       "Brought editorial, engineering and business together around the integration.",
       "Kept the focus on who it was for: readers with a strong interest in the markets.",
       "Turned shared goals into product requirements and a delivery plan.",
     ],
     learnings:
-      "Knowing exactly who it was for helped the most. Readers who follow the markets gave three teams one shared goal.",
+      "Knowing exactly who it was for helped the most. It gave three teams the same reader to think about.",
   },
 ];
 

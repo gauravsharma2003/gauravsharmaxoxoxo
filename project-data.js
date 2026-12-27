@@ -8,7 +8,7 @@ const projectData = [
     img: assetUrl("/assets/images/projects/wavify.webp"),
     link: "wavify",
     tech: ["Swift", "SwiftUI", "SwiftData", "AVFoundation", "Accelerate", "WidgetKit"],
-    desc: "Wavify is a native app that learns from what you play and like. What it learns stays on your phone. There are widgets, an equaliser and a sleep timer too, but the part I like most is what happens between two songs.",
+    desc: "Wavify is a native app that learns from what you play and like. What it learns stays on your device. There are widgets, an equaliser and a sleep timer too, but the part I like most is what happens between two songs.",
     alt: "Wavify plays one song on an iPhone and another on an iPad",
     sections: [
       {
@@ -63,7 +63,7 @@ const projectData = [
     sections: [
       {
         title: "Where the stories come from",
-        text: "My scripts go through Wikipedia for every day of the year, score the events, and pick the ones worth telling. Then they check that no day is empty and that every story has a year, a text and a picture. Pick your birthday first. Everyone does.",
+        text: "My scripts go through Wikipedia for every day of the year, score the events, and pick the ones worth telling. Then they check that no day is empty and that every story has a year, some text and a picture. Pick your birthday first. Everyone does.",
         img: assetUrl("/assets/images/projects/this-day-that-year-dates.webp"),
         alt: "A calendar to choose a date, and the page for December 17 with the first Saturnalia in Rome",
       },
@@ -151,7 +151,7 @@ const projectData = [
       "CSS",
       "a weather API",
     ],
-    desc: "It shows real-time weather for any place you type, with humidity and wind speed. It's plain JavaScript, HTML and CSS, and it talks to a weather API. No menus, no fuss.",
+    desc: "It shows real-time weather for any place you type, with humidity and wind speed. It's plain JavaScript, HTML and CSS, and it talks to a weather API.",
     alt: "The weather app shows 35 degrees in Delhi",
   },
   {

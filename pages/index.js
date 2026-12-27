@@ -24,14 +24,14 @@ export default function Home() {
     <>
       <SEO
         title="Gaurav Sharma | Associate Product Manager at Paytm"
-        desc="Hey, I'm Gaurav Sharma, an Associate Product Manager at Paytm. I build voice AI agents for travel. See my experience, case studies, music and apps."
+        desc="Hey, I'm Gaurav Sharma, an Associate Product Manager at Paytm. I own the roadmap for a voice AI travel app. See my experience, case studies and apps."
       />
       <Portrait />
       <main id="main" tabIndex="-1">
         <section className="sec hero ink" data-color="ink">
           <h1>Hey, I&apos;m Gaurav Sharma.</h1>
-          <p>I&apos;m an Associate Product Manager at Paytm, building <Mark>AI agents that book your tickets</Mark> while you just talk.</p>
-          <p>I live in Delhi, and I&apos;ve spent two years in product, starting as an intern. I listen to people, find what gets in their way, and stay until it&apos;s fixed. Sometimes that means building the final version myself.</p>
+          <p>I&apos;m an Associate Product Manager at Paytm, building AI agents that book your tickets while you just talk.</p>
+          <p>I went from intern to owning a roadmap in just over two years. I find out where people get stuck, <Mark>decide what comes first,</Mark> and stay until it&apos;s fixed. In one daily game, players who finish and come back the next day went from 18% to 65%.</p>
           <div className="gos">
             <Go href="mailto:sharmagauravxo@gmail.com">Say hi by email</Go>
             <Go href={assetUrl("/assets/resume/Gaurav.pdf")} download="Gaurav-Sharma-Resume.pdf">Download my resume</Go>
@@ -40,21 +40,26 @@ export default function Home() {
 
         <section className="sec blue" data-color="blue" id="experience">
           <h2>Experience</h2>
-          <p>At Paytm, I&apos;m building Checkin. You say where you want to go, and an AI agent <Mark>takes you all the way to a booked ticket.</Mark></p>
+          <p>At Paytm, I own the roadmap for Checkin, a new travel app. You say where you want to go, and an AI agent <Mark>takes you all the way to a booked ticket.</Mark></p>
           <Voice />
-          <p>I also run its evals, which is a polite way of saying that I look for its mistakes before travellers find them. I&apos;m also working on a way to book straight from Claude, ChatGPT, Grok or Muse.</p>
+          <p>I asked travellers how they book. Price drives the search, but trust decides. So the first booking has to be easy and feel safe. I write the requirements and shape the UX around that.</p>
+          <p>I also run the agent&apos;s evals, which is a polite way of saying that I look for its mistakes before travellers find them. I&apos;m also working on a way to book straight from Claude, ChatGPT, Grok or Muse.</p>
           <Proof role={paytm} about number="90%" picture="cases" caption="Nine out of ten need no help from our support team.">
             of daily problems after a booking, such as flight disruptions, are resolved by an automation that I built with AI. It takes care of the ticket, and updates the traveller by email and WhatsApp.
           </Proof>
           <Proof role={timesInternet} about number="2 million" picture="days" caption="Drawn to scale. One grey bar is one person&apos;s working day.">
-            people get a daily newsletter that runs on AI pipelines that I built. A full day of work for three people became 20&nbsp;minutes of review.
+            people get a daily newsletter that runs on an AI system that I built. A full day of work for three people became 20&nbsp;minutes of review.
           </Proof>
+          <p>At Times Internet, I also used AI to match each video with the right articles, and <Mark>web video revenue grew by 50%.</Mark></p>
           <Go href="/experience">See my full experience</Go>
         </section>
 
         <section className="sec green" data-color="green" id="case-studies">
           <h2>Case studies</h2>
-          <p>Eight short stories from my work, including one failure. Let&apos;s start with a live map of the world&apos;s conflicts. The first estimate was two months. <Mark>I built it in three days.</Mark></p>
+          <p>Eight short stories from my work, including one failure. Let&apos;s start with the daily game in the Times of India App. Most players didn&apos;t come back. <Mark>We fixed the leaks first</Mark> and brought in new players last, so growth had to wait.</p>
+          <FunnelBar {...games.funnel} />
+          <Go href={`/case-studies/${games.slug}`}>Read the games story</Go>
+          <p className="next">Then there&apos;s Defence HQ, a live map of the world&apos;s conflicts. The first estimate was two months. I built it in three days, it was live in seven, and <Mark>readers stay 2.5 times as long</Mark> as with a normal article.</p>
           <Link href={`/case-studies/${defence.slug}`} prefetch={false}>
             <a className="tile">
               <img src={assetUrl(defence.picture)} width="1600" height="1000" alt={defence.image.alt} loading="lazy" decoding="async" />
@@ -63,12 +68,7 @@ export default function Home() {
               <p>{defence.summary}</p>
             </a>
           </Link>
-          <p className="next">In this one, people tried the games in the Times of India App, but <Mark>most didn&apos;t come back.</Mark></p>
-          <FunnelBar {...games.funnel} />
-          <div className="gos">
-            <Go href={`/case-studies/${games.slug}`}>Read the games story</Go>
-            <Go href="/case-studies">See all eight</Go>
-          </div>
+          <Go href="/case-studies">See all eight stories</Go>
         </section>
 
         <section className="sec pink" id="outside-work">
@@ -79,12 +79,12 @@ export default function Home() {
             <Go href="/about">About me, and how I work</Go>
           </div>
           <div className="part blue" data-color="blue">
-            <p>I like taking pictures of skies and clouds, and I wanted to know <Mark>when a good one was coming.</Mark> So I built Skying to tell me. These four are mine.</p>
+            <p>I like taking pictures of skies and clouds, and I wanted to know <Mark>when a good one was coming.</Mark> So I built Skying to tell me. I took these four.</p>
             <Skies />
             <Go href="/projects/skying">See how Skying knows</Go>
           </div>
           <div className="part orange" data-color="orange">
-            <p>When something in my day could be easier, I like to <Mark>build a small app for it.</Mark> Wavify blends one song into the next, like a DJ. This Day That Year has a story from history for every date.</p>
+            <p>In my free time, I like to <Mark>build small apps.</Mark> Wavify blends one song into the next, like a DJ. This Day That Year has a story from history for every date.</p>
             <AppStack />
             <Go href="/projects">See all my apps</Go>
           </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SEO from "../../components/SEO";
 import Mark from "../../components/Mark";
+import { Arrow } from "../../components/Go";
 import projectData from "../../project-data";
 
 const Tiles = ({ projects, name, Title }) => (
@@ -9,7 +10,7 @@ const Tiles = ({ projects, name, Title }) => (
       <Link href={`/projects/${link}`} key={link} prefetch={false}>
         <a className="tile">
           <img src={img} width="1600" height="1000" alt={alt} loading={name === "tiles" && !index ? undefined : "lazy"} decoding="async" />
-          <Title>{title}</Title>
+          <Title>{title}{"\u00a0"}<Arrow /></Title>
           {name === "tiles" && <p>{miniDesc}</p>}
         </a>
       </Link>

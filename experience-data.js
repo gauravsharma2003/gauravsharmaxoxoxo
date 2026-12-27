@@ -1,6 +1,6 @@
 import assetUrl from "./asset-url";
 
-// "months" sets the width of a step on the career path. "number" is the one result to remember, "about" says that it is not exact, and "result" explains it.
+// "months" sets the width of a step on the career path. "lead" says what I own there, "number" is the one result to remember, "about" says that it is not exact, and "result" explains it.
 const experienceData = [
   {
     id: "paytm",
@@ -11,17 +11,18 @@ const experienceData = [
     position: "Associate Product Manager",
     date: "September 2026 to now",
     months: 4,
+    lead: "I own the roadmap for Checkin, a new Paytm Travel app that we're still building. I write the requirements, shape the UX and run the AI evals, and I work with our engineers to build it.",
     about: true,
     number: "90%",
     result: "of daily problems after a booking, such as flight disruptions, are resolved by an automation that I built with AI.",
     intro:
       "The automation takes care of the ticket, and updates the traveller by email and WhatsApp, without our support team.",
     points: [
-      "I own Checkin, a new Paytm Travel app that we're still building. You talk, and an AI agent takes you from finding a trip to a booked ticket, for flights, hotels, buses and trains.",
-      "For Checkin, I'm building the personalisation algorithm, and I run the roadmap, the UX and the AI evals. I listed 189 bugs in the voice agent. They're all fixed, by our engineers and with some pull requests of my own.",
-      "I'm also building natural language search for all of Paytm Travel, so people can search in their own words.",
-      "AI pipelines for travel inspiration are in the works too, to turn people who are just exploring into people who book.",
+      "In Checkin, you talk, and an AI agent takes you from finding a trip to a booked ticket, for flights, hotels, buses and trains.",
+      "I listed 189 bugs in its voice agent. They're all fixed, some with my own pull requests and the rest by our engineers.",
+      "I'm building a personalisation algorithm for Checkin, natural language search for all of Paytm Travel, and AI pipelines for travel inspiration, so people who are just looking around find a trip to book.",
       "And I'm building MCP servers that bring travel booking to Muse, ChatGPT, Grok and Claude.",
+      "When a team needs it, I work as a forward deployed engineer: I build the final version myself, and it goes live. I did that at Times Internet too.",
     ],
     links: [["/case-studies/how-people-book-flights", "How people book flights"]],
     website: "https://paytm.com/",
@@ -34,10 +35,13 @@ const experienceData = [
     position: "Associate Product Manager",
     date: "June 2026 to August 2026",
     months: 3,
+    lead: "This was my third role at Times Internet, where I started as an intern in July 2024. I owned the requirements, roadmap priorities and success metrics, and worked on them with engineering, editorial and business.",
     number: "+50%",
-    result: "web video revenue, after AI started to match each video with the right articles.",
-    intro:
-      "I led product work across TOI One, ET Markets and ET News, and built AI products for content, conversations and editorial automation.",
+    result: "web video revenue, after I used AI to match each video with the right articles.",
+    points: [
+      "I led the work on discovery and personalisation across TOI One (Times of India), ET Markets and ET News, to keep the readers we were losing on their very first day.",
+      "I built products with LLMs, embeddings and RAG, for content, conversations and editorial automation.",
+    ],
     website: "https://timesinternet.in",
   },
   {
@@ -49,12 +53,12 @@ const experienceData = [
     date: "September 2025 to June 2026",
     months: 9,
     number: "18% to 65%",
-    result: "is the rise in players who finish the daily game in the TOI App and come back the next day, in eight months.",
+    result: "players who finish the daily game in the Times of India (TOI) App and come back the next day, before and after eight months of work.",
     intro: "I also built Defence HQ, a live map of the world's conflicts. The first estimate was two months. I built it in three days, and it was live in seven.",
     picture: { href: "/case-studies/defence-hq", src: "/assets/images/defence-hq-tile.webp", alt: "Read the Defence HQ story", credit: "© MapTiler © OpenStreetMap contributors" },
     points: [
-      "Built the AI pipelines behind a daily newsletter for about 2\u00a0million people. A full day of work for three people became 20\u00a0minutes of review.",
-      "Built the TOI Simulation Room, an AI game engine. Work that took months now takes days.",
+      "I built the AI pipelines behind a daily newsletter for about 2\u00a0million people. A full day of work for three people became 20\u00a0minutes of review.",
+      "I built the TOI Simulation Room, an AI game engine. Work that took months now takes days.",
     ],
     links: [["/case-studies/toi-app-games-funnel-optimization", "Read the games story"]],
     website: "https://timesinternet.in",
