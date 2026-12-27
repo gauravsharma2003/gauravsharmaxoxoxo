@@ -36,7 +36,7 @@ export default function FunnelBar({ from, to, label }) {
         <i />
       </button>
       <div className="ticks" aria-hidden="true">
-        <span style={{ left: `${from}%` }}>Before</span>
+        <span>{from}% before</span>
         <span style={{ left: `${to}%` }}>After</span>
       </div>
       <p className="note">{label}: from {from}% to {to}%, in eight months.</p>

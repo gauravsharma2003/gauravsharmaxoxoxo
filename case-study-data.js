@@ -15,7 +15,8 @@ const caseStudies = [
       src: "/assets/images/defence-hq.webp",
       height: 1029,
       alt: "A globe with markers for live events, and switches for conflicts, events, routes, military and pipelines",
-      note: "The live map. © MapTiler © OpenStreetMap contributors",
+      note: "The live map.",
+      credit: "© MapTiler © OpenStreetMap contributors",
     },
     metric: "Live in 7 days",
     proof: { number: "7 days", picture: "pace", caption: "Drawn to scale, next to the first estimate of two months." },
@@ -37,8 +38,8 @@ const caseStudies = [
     slug: "toi-app-games-funnel-optimization",
     category: "Engagement · Funnel design",
     metric: "18% → 65%",
-    funnel: { from: 18, to: 65, label: "Players who finish the daily game and come back" },
-    metricLabel: "Players who finish the daily game and come back",
+    funnel: { from: 18, to: 65, label: "Players who finish the daily game and come back the next day" },
+    metricLabel: "Players who finish the daily game and come back the next day",
     title: "TOI App Games Funnel Optimisation",
     metaTitle: "TOI App Games Funnel Optimisation Case Study | Gaurav Sharma",
     metaDescription:
@@ -47,7 +48,7 @@ const caseStudies = [
       "People tried the games in the Times of India App. Most of them didn't come back.",
     role: "Associate Product Consultant, Times Internet",
     outcome:
-      "Players who finish the daily game and come back went from 18% to 65% in eight months.",
+      "Players who finish the daily game and come back the next day went from 18% to 65% in eight months.",
     challenge:
       "A daily game only works if people finish it, and then want the next one. We lost most of them on the way. My job was to learn where they dropped off, and to make it easier to stay.",
     approach: [
@@ -87,8 +88,10 @@ const caseStudies = [
       ["Trust belongs to a task, not to a brand.", "People trust Paytm with their money every day, but that trust doesn't carry over to a flight by itself. Travel has to earn its own."],
       ["Design is a sign of trust.", "One person was clear: a booking page must not look shady. A clean, honest screen tells people that their money is safe."],
     ],
-    changed:
-      "Price still brings people in. But the first booking matters just as much: it has to be easy and feel safe, because that's what brings people back. Once they trust us, price comes second.",
+    meaning: {
+      title: "What it means for Paytm Travel",
+      text: "Price still brings people in. But the first booking matters just as much: it has to be easy and feel safe, because that's what brings people back. Once people trust us, they'll still compare, but they'll start with us.",
+    },
   },
   {
     slug: "whos-that-ipl-game",

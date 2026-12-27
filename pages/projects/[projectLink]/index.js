@@ -6,9 +6,10 @@ import Skies from "../../../components/Skies";
 import projectData from "../../../project-data";
 
 export default function Project({ project, nextProject }) {
+  const tryIt = project.website && <Go href={project.website}>Try {project.title}</Go>;
   const links = (
     <div className="gos">
-      {project.website && <Go href={project.website}>Try {project.title}</Go>}
+      {!project.sections && tryIt}
       {project.github && <Go href={project.github}>See the code on GitHub</Go>}
       {nextProject ? <Go href={`/projects/${nextProject.link}`}>Next: {nextProject.title}</Go> : <Go href="/experience">See my full experience</Go>}
     </div>
@@ -22,6 +23,7 @@ export default function Project({ project, nextProject }) {
         <h1>{project.title}</h1>
         <p>{project.miniDesc}</p>
         <img className="photo" src={project.img} width="1600" height="1000" alt={project.alt} />
+        {project.sections && tryIt}
         <p>{project.desc}</p>
         <p className="note">Built with {project.tech.join(", ")}.</p>
         {!project.sections && links}

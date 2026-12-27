@@ -21,7 +21,7 @@ export default function Experience() {
         <Go href={assetUrl("/assets/resume/Gaurav.pdf")} download="Gaurav-Sharma-Resume.pdf">Download my resume (PDF)</Go>
       </section>
 
-      {experienceData.map(({ id, icon, iconSize, organization, position, date, number, result, intro, picture, points, website, links = [] }, index) => (
+      {experienceData.map(({ id, icon, iconSize, organization, position, date, about, number, result, intro, picture, points, website, links = [] }, index) => (
         <section className="sec role blue" data-color="blue" key={id} id={id}>
           {organization !== experienceData[index - 1]?.organization && (
             <a className={organization === "Paytm" ? "logo full" : "logo"} href={website} target="_blank" rel="noopener">
@@ -30,12 +30,12 @@ export default function Experience() {
           )}
           <h2>{position}, {organization}</h2>
           <p className="note">{date}</p>
-          <p className="big">{number}</p>
+          <p className="big">{about && <small>About </small>}{number}</p>
           <p className="result">{result}</p>
           <p>{intro}</p>
           {picture && (
             <Link href={picture.href} prefetch={false}>
-              <a className="shot"><img className="photo" src={assetUrl(picture.src)} width="1600" height="1000" alt={picture.alt} loading="lazy" decoding="async" /></a>
+              <a className="shot"><img className="photo" src={assetUrl(picture.src)} width="1600" height="1000" alt={picture.alt} loading="lazy" decoding="async" /><small className="credit">{picture.credit}</small></a>
             </Link>
           )}
           {points && <ul className="points">{points.map((point) => <li key={point}>{point}</li>)}</ul>}

@@ -29,7 +29,7 @@ export default function CaseStudy({ study, nextStudy }) {
           {study.image && (
             <>
               <img className="photo" src={assetUrl(study.image.src)} width="1280" height={study.image.height} alt={study.image.alt} />
-              <p className="note">{study.image.note}</p>
+              <p className="note">{study.image.note} {study.image.credit}</p>
             </>
           )}
         </header>
@@ -48,13 +48,13 @@ export default function CaseStudy({ study, nextStudy }) {
             {Array.isArray(study.learnings)
               ? <ul className="points">{study.learnings.map(([insight, why]) => <li key={insight}><b>{insight}</b> {why}</li>)}</ul>
               : <p>{study.learnings}</p>}
-            {!study.changed && next}
+            {!study.meaning && next}
           </section>
         )}
-        {study.changed && (
+        {study.meaning && (
           <section className="sec role green" data-color="green">
-            <h2>What it changed</h2>
-            <p>{study.changed}</p>
+            <h2>{study.meaning.title}</h2>
+            <p>{study.meaning.text}</p>
             {next}
           </section>
         )}

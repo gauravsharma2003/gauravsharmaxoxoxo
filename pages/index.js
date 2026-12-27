@@ -43,10 +43,10 @@ export default function Home() {
           <p>At Paytm, I&apos;m building Checkin. You say where you want to go, and an AI agent <Mark>takes you all the way to a booked ticket.</Mark></p>
           <Voice />
           <p>I also run its evals, which is a polite way of saying that I look for its mistakes before travellers find them. I&apos;m also working on a way to book straight from Claude, ChatGPT, Grok or Muse.</p>
-          <Proof role={paytm} number="90%" picture="cases" caption="Nine out of ten need no help from our support team.">
+          <Proof role={paytm} about number="90%" picture="cases" caption="Nine out of ten need no help from our support team.">
             of daily problems after a booking, such as flight disruptions, are resolved by an automation that I built with AI. It takes care of the ticket, and updates the traveller by email and WhatsApp.
           </Proof>
-          <Proof role={timesInternet} number="2 million" picture="days" caption="Drawn to scale. One grey bar is one person&apos;s working day.">
+          <Proof role={timesInternet} about number="2 million" picture="days" caption="Drawn to scale. One grey bar is one person&apos;s working day.">
             people get a daily newsletter that runs on AI pipelines that I built. A full day of work for three people became 20&nbsp;minutes of review.
           </Proof>
           <Go href="/experience">See my full experience</Go>
@@ -58,6 +58,7 @@ export default function Home() {
           <Link href={`/case-studies/${defence.slug}`} prefetch={false}>
             <a className="tile">
               <img src={assetUrl(defence.picture)} width="1600" height="1000" alt={defence.image.alt} loading="lazy" decoding="async" />
+              <small className="credit">{defence.image.credit}</small>
               <h3>Defence HQ <Arrow /></h3>
               <p>{defence.summary}</p>
             </a>

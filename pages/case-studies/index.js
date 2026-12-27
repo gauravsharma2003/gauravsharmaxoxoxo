@@ -11,7 +11,7 @@ const Tiles = ({ studies, Title }) => (
     {studies.map(({ slug, picture, image, jersey, fares, metric, funnel, title, summary }) => (
       <Link href={`/case-studies/${slug}`} key={slug} prefetch={false}>
         <a className="tile">
-          {picture && <img src={assetUrl(picture)} width="1600" height="1000" alt={image.alt} />}
+          {picture && <><img src={assetUrl(picture)} width="1600" height="1000" alt={image.alt} /><small className="credit">{image.credit}</small></>}
           {jersey && <Shirt />}
           {fares && <FarePair />}
           {metric && <strong>{metric.replace(" → ", " to ")}</strong>}

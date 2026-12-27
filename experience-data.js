@@ -1,6 +1,6 @@
 import assetUrl from "./asset-url";
 
-// "months" sets the width of a step on the career path. "number" is the one result to remember, and "result" explains it.
+// "months" sets the width of a step on the career path. "number" is the one result to remember, "about" says that it is not exact, and "result" explains it.
 const experienceData = [
   {
     id: "paytm",
@@ -11,13 +11,14 @@ const experienceData = [
     position: "Associate Product Manager",
     date: "September 2026 to now",
     months: 4,
+    about: true,
     number: "90%",
     result: "of daily problems after a booking, such as flight disruptions, are resolved by an automation that I built with AI.",
     intro:
       "The automation takes care of the ticket, and updates the traveller by email and WhatsApp, without our support team.",
     points: [
       "I own Checkin, a new Paytm Travel app that we're still building. You talk, and an AI agent takes you from finding a trip to a booked ticket, for flights, hotels, buses and trains.",
-      "For Checkin, I'm building the personalisation algorithm, and I run the roadmap, the UX and the AI evals. I've listed 189 bugs in the voice agent, and they're all fixed.",
+      "For Checkin, I'm building the personalisation algorithm, and I run the roadmap, the UX and the AI evals. I listed 189 bugs in the voice agent. They're all fixed, by our engineers and with some pull requests of my own.",
       "I'm also building natural language search for all of Paytm Travel, so people can search in their own words.",
       "AI pipelines for travel inspiration are in the works too, to turn people who are just exploring into people who book.",
       "And I'm building MCP servers that bring travel booking to Muse, ChatGPT, Grok and Claude.",
@@ -48,9 +49,9 @@ const experienceData = [
     date: "September 2025 to June 2026",
     months: 9,
     number: "18% to 65%",
-    result: "is the rise in players who finish the daily game in the TOI App and come back for the next one, in eight months.",
+    result: "is the rise in players who finish the daily game in the TOI App and come back the next day, in eight months.",
     intro: "I also built Defence HQ, a live map of the world's conflicts. The first estimate was two months. I built it in three days, and it was live in seven.",
-    picture: { href: "/case-studies/defence-hq", src: "/assets/images/defence-hq-tile.webp", alt: "Read the Defence HQ story" },
+    picture: { href: "/case-studies/defence-hq", src: "/assets/images/defence-hq-tile.webp", alt: "Read the Defence HQ story", credit: "© MapTiler © OpenStreetMap contributors" },
     points: [
       "Built the AI pipelines behind a daily newsletter for about 2\u00a0million people. A full day of work for three people became 20\u00a0minutes of review.",
       "Built the TOI Simulation Room, an AI game engine. Work that took months now takes days.",

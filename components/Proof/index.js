@@ -18,7 +18,7 @@ const Pace = () => <div className="days" aria-hidden="true">The estimate<i />The
 
 const pictures = { cases: Cases, days: Days, pace: Pace };
 
-export default function Proof({ role, number, picture, caption, children }) {
+export default function Proof({ role, about, number, picture, caption, children }) {
   const ref = useRef(null);
   useSeen(ref);
   const Picture = pictures[picture];
@@ -27,7 +27,7 @@ export default function Proof({ role, number, picture, caption, children }) {
       {role && <span className={role.organization === "Paytm" ? "logo full" : "logo"}>
         <img src={role.icon} width={role.iconSize[0]} height={role.iconSize[1]} alt={role.organization} loading="lazy" decoding="async" />
       </span>}
-      <p className="big">{number}</p>
+      <p className="big">{about && <small>About </small>}{number}</p>
       <p>{children}</p>
       <Picture />
       <p className="note">{caption}</p>
