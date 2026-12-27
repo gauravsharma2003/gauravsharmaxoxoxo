@@ -4,11 +4,12 @@ import Go from "../../components/Go";
 import FunnelBar from "../../components/FunnelBar";
 import Proof from "../../components/Proof";
 import Jersey from "../../components/Jersey";
+import Fares from "../../components/Fares";
 import assetUrl from "../../asset-url";
 import caseStudies from "../../case-study-data";
 
 export default function CaseStudy({ study, nextStudy }) {
-  const [problem, work] = study.headings || ["The problem", "What I did"];
+  const [problem, work, lesson = "What I learned"] = study.headings || ["The problem", "What I did"];
   const next = nextStudy ? <Go href={`/case-studies/${nextStudy.slug}`}>Next: {nextStudy.title}</Go> : <Go href="/experience">See my full experience</Go>;
 
   return (
@@ -22,6 +23,7 @@ export default function CaseStudy({ study, nextStudy }) {
           {study.funnel ? <FunnelBar {...study.funnel} /> : study.metric && <p className="big">{study.metric}</p>}
           {study.proof ? <Proof {...study.proof}>{study.outcome}</Proof> : !study.funnel && <p><b>{study.outcome}</b></p>}
           {study.jersey && <Jersey />}
+          {study.fares && <Fares />}
           <p className="note">My role: {study.role}</p>
           {study.link && <Go href={study.link.href}>{study.link.label}</Go>}
           {study.image && (
@@ -42,7 +44,7 @@ export default function CaseStudy({ study, nextStudy }) {
         </section>
         {study.learnings && (
           <section className="sec role green" data-color="green">
-            <h2>What I learned</h2>
+            <h2>{lesson}</h2>
             <p>{study.learnings}</p>
             {next}
           </section>

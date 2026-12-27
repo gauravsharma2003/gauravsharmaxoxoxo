@@ -125,6 +125,20 @@ main { display: block; min-height: 70vh; }
 .shirt g { transform-box: fill-box; transform-origin: center; }
 .tile .shirt { margin-bottom: 20px; }
 .proof .shirt + p { margin-top: 20px; font-weight: 600; }
+/* Two fares to choose from */
+.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.pick > * { display: flex; flex-direction: column; align-items: flex-start; padding: 16px; border-radius: 14px; background: var(--t); text-align: left; }
+.pick > button { transition: background 0.3s, color 0.3s, transform 0.4s var(--spring); box-shadow: inset 0 0 0 1.5px var(--edge); }
+.pick svg { width: 34px; height: 34px; margin-bottom: 14px; fill: var(--c); }
+.pick b { font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; }
+.pick span { margin-top: 4px; font-size: 16px; line-height: 1.35; }
+.pick [aria-pressed="true"] { background: var(--c); color: var(--card); }
+.pick [aria-pressed="true"] svg { fill: currentColor; }
+.pick > button:active { transform: scale(0.97); }
+.proof > p:first-child:not(.big) { margin-top: 0; }
+.proof .pick + p { margin-top: 18px; min-height: 3.1em; }
+@media (max-width: 480px) { .proof .pick + p { min-height: 6.2em; } }
+.tile .pick { margin: 0 0 20px; }
 .tile:active { transform: scale(0.98); }
 .sec .tile:is(:active, :focus-visible) :is(h2, h3) { background-size: 100% 0.36em; }
 
@@ -308,6 +322,7 @@ footer a:is(:hover, :active, :focus-visible, [aria-current]) { color: var(--ink)
   .go:not([aria-disabled="true"]):hover::before { clip-path: inset(0 0 0 0 round 24px); }
   .go:not([aria-disabled="true"]):hover svg { transform: translateX(4px); }
   .tile:hover { transform: translateY(-4px); }
+  .pick > button:hover { transform: translateY(-3px); }
   .sec .tile:hover :is(h2, h3) { background-size: 100% 0.36em; }
   .shot:hover .photo { transform: translateY(-4px); }
   .step:hover { transform: scaleY(1.04); }
@@ -383,7 +398,7 @@ footer a:is(:hover, :active, :focus-visible, [aria-current]) { color: var(--ink)
 @media (forced-colors: active) {
   mark { color: CanvasText; }
   .bar { background: Canvas; }
-  .step, .bars button, .shift i, .mail, .tile, .said, .ticket, .proof, .days i { border: 2px solid ButtonText; }
+  .step, .bars button, .shift i, .mail, .tile, .said, .ticket, .proof, .days i, .pick button { border: 2px solid ButtonText; }
   .step[aria-pressed="true"], .shift i::before { background: Highlight; forced-color-adjust: none; }
   .go svg { fill: LinkText; stroke: LinkText; }
 }

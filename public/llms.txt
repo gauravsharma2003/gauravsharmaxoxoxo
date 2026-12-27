@@ -15,6 +15,7 @@ This site presents Gaurav's product experience, selected product-management case
 
 - [Defence HQ](https://gauravsharma.cc/case-studies/defence-hq): An AI platform for The Times of India that detects conflicts around the world and shows them on a live map. Gaurav built it in three days and it was live in seven; the first estimate was two months. Engagement time was 2.5 times that of a normal article.
 - [TOI App Games Funnel Optimisation](https://gauravsharma.cc/case-studies/toi-app-games-funnel-optimization): Bringing more players back to the daily game in the Times of India App, from 18% to 65% in eight months.
+- [Price or Trust? How People Book Flights](https://gauravsharma.cc/case-studies/how-people-book-flights): What three user interviews at Paytm showed about choosing where to book a flight.
 - [Who's That, an IPL Game That Failed](https://gauravsharma.cc/case-studies/whos-that-ipl-game): A rushed cricket game that players did not enjoy, and what the team learned.
 - [Consumer App Retention Through Interactive Content](https://gauravsharma.cc/case-studies/consumer-app-retention): Retention work using interactive content, funnel design, UX improvements, and analytics.
 - [TOI App Homepage Redesign](https://gauravsharma.cc/case-studies/toi-app-homepage-redesign): Homepage hierarchy, personalisation, and content discovery.

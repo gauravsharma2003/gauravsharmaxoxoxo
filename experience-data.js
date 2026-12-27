@@ -22,6 +22,7 @@ const experienceData = [
       "AI pipelines for travel inspiration are in the works too, to turn people who are just exploring into people who book.",
       "And I'm building MCPs that bring travel booking to Muse, ChatGPT, Grok and Claude.",
     ],
+    links: [["/case-studies/how-people-book-flights", "How people book flights"]],
     website: "https://paytm.com/",
   },
   {

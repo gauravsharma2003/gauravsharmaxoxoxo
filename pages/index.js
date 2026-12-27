@@ -54,7 +54,7 @@ export default function Home() {
 
         <section className="sec green" data-color="green" id="case-studies">
           <h2>Case studies</h2>
-          <p>Seven short stories from my time in news, and one of them is about a failure. This one is a live map of the world&apos;s conflicts. The first estimate was two months. <Mark>I built it in three days.</Mark></p>
+          <p>Eight short stories from my work, and one of them is about a failure. This one is a live map of the world&apos;s conflicts. The first estimate was two months. <Mark>I built it in three days.</Mark></p>
           <Link href={`/case-studies/${defence.slug}`} prefetch={false}>
             <a className="tile">
               <img src={assetUrl(defence.picture)} width="1600" height="1000" alt={defence.image.alt} loading="lazy" decoding="async" />
@@ -66,7 +66,7 @@ export default function Home() {
           <FunnelBar {...games.funnel} />
           <div className="gos">
             <Go href={`/case-studies/${games.slug}`}>Read the games story</Go>
-            <Go href="/case-studies">See all seven</Go>
+            <Go href="/case-studies">See all eight</Go>
           </div>
         </section>
 

@@ -28,7 +28,7 @@ const caseStudies = [
       "Designed AI agents that detect conflicts in real time, sort them by type, and sum up each event.",
       "Showed how sure we are. Each live event counts its sources, on a scale from unverified to confirmed.",
       "Added layers for live events, trade routes, military activity and gas pipelines, so readers can see what else is going on around a conflict.",
-      "Made it run by itself, on a low-cost grounding layer, so nobody had to update it by hand.",
+      "Made it run by itself. Scheduled jobs updated the map, on a low-cost grounding layer, so nobody had to do it by hand.",
     ],
     learnings:
       "Build it for the people who care the most. Geopolitics fans stayed: they spent 2.5 times as long with Defence HQ as readers spend with a normal article.",
@@ -60,6 +60,31 @@ const caseStudies = [
       "I stopped asking for “more engagement” and started asking where people drop off. That question gave us things to fix.",
   },
   {
+    slug: "how-people-book-flights",
+    category: "User research · Travel",
+    title: "Price or Trust? How People Book Flights",
+    metaTitle: "Price or Trust? How People Book Flights | Gaurav Sharma",
+    metaDescription:
+      "What Gaurav Sharma heard in user interviews at Paytm about booking flights: price comes first, but trust decides, most of all for trips abroad.",
+    summary:
+      "I asked three people who travel a lot how they choose where to book a flight.",
+    role: "Associate Product Manager, Paytm",
+    fares: true,
+    outcome:
+      "Often, the winner is not the cheapest site. It's the cheapest one that people trust.",
+    headings: ["The question", "What I heard", "What I recommended"],
+    challenge:
+      "Many people open Paytm every day to pay. Would they also book a flight there? In September 2026, I talked to three people who travel several times a year, and asked how they plan and book.",
+    approach: [
+      "Price comes first. People start with an app they know, then check the price in several others.",
+      "Trust decides. A site they don't know can be much cheaper and still lose.",
+      "Trips abroad raise the bar. People look harder at baggage, meals and timing, and take fewer risks.",
+      "One good trip changes a lot. A longtime Paytm user made a first flight booking, it went well, and now they look there first.",
+    ],
+    learnings:
+      "Prove trust right where people compare prices. Get the first booking right, because it wins the next one. Keep the screen simple, with no banners in the way of a big purchase.",
+  },
+  {
     slug: "whos-that-ipl-game",
     category: "Games · A failure",
     title: "Who's That, an IPL Game That Failed",
@@ -68,13 +93,13 @@ const caseStudies = [
       "Gaurav Sharma on a Times of India cricket game that failed in the IPL season: what the team rushed, what the numbers and players said, and what they learned.",
     summary:
       "We wanted to be part of the IPL hype, so we rushed out a game. People didn't enjoy it.",
-    role: "Part of the games team, Times Internet",
+    role: "Associate Product Consultant, Times Internet",
     jersey: true,
     outcome:
       "It failed badly. Try one, and you'll see why.",
     headings: ["The idea", "What went wrong"],
     challenge:
-      "It was IPL season, and we wanted a game that matched the mood. You saw the colour and the number of a player's jersey, and you had three guesses to type the name.",
+      "It was the 2026 IPL season, and we wanted a game that matched the mood. You saw the colour and the number of a player's jersey, and you had three guesses to type the name.",
     approach: [
       "We rushed it to catch the hype, and never asked the simple question: will our players like this?",
       "We assumed too much. Almost nobody remembers that many names from a colour and a number.",
@@ -97,7 +122,7 @@ const caseStudies = [
       "Using games and interactive content to give people a good reason to come back.",
     role: "Product Management Intern, Times Internet",
     outcome:
-      "This work contributed to a 13% rise in overall app retention, and 65% of the people who played came back the next day.",
+      "This work contributed to a 13% rise in overall app retention.",
     challenge:
       "Games could easily have stayed a nice extra. We wanted something we could rely on to bring people back, which meant measuring retention and engagement the whole way through.",
     approach: [
