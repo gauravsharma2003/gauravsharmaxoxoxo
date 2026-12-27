@@ -32,3 +32,6 @@ yarn.lock
 
 # Static export
 out
+
+# Local link previews (scripts/share-cards.py preview)
+share-preview.html

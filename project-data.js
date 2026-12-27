@@ -2,33 +2,79 @@ import assetUrl from "./asset-url";
 
 const projectData = [
   {
-    title: "Shoe-ping (E-Commerce)",
-    miniDesc:
-      "A web application that showcases a collection of shoes, allowing users to view, add, edit, and delete products. The application uses MongoDB, Express, Node.js, and EJS for rendering dynamic content.",
-    github: "https://github.com/gauravsharma2003/ShoePing-Ecommerce",
-    img: assetUrl("/assets/images/projects/E-commerce.webp"),
-    seoimg: "/assets/images/projects/E-commerce.webp",
-    link: "shoe-store",
-    showOnHome: true,
-    tech: [
-      "JavaScript",
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "EJS",
-      "Bootstrap",
-      "GSAP"
+    title: "Wavify",
+    miniDesc: "A music player for iPhone and iPad that blends one song into the next, like a DJ.",
+    github: "https://github.com/gauravsharma2003/Wavify-ios",
+    img: assetUrl("/assets/images/projects/wavify.webp"),
+    link: "wavify",
+    tech: ["Swift", "SwiftUI", "SwiftData", "AVFoundation", "Accelerate", "WidgetKit"],
+    desc: "Wavify is a native app that learns from what you play and like. What it learns stays on your phone. There are widgets, an equalizer and a sleep timer too, but the part I like most is what happens between two songs.",
+    alt: "Wavify plays one song on an iPhone and another on an iPad",
+    sections: [
+      {
+        name: "wavify-crossfade",
+        title: "Listen to the change",
+        text: "A simple crossfade turns one song down and the next one up. Wavify splits both songs into drums, bass, voice and the rest. The drums leave first, the bass crosses over, and the voice stays a little longer. It also matches the volume, and the beat when it can.",
+        label: "one song blends into the next",
+        mix: { first: "Imposter", second: "On Fire", from: 43, to: 72 },
+      },
+      {
+        name: "wavify-lyrics",
+        title: "Lyrics that keep up",
+        text: "The words light up as they are sung. You can sing along, even if you only know the chorus.",
+        label: "lyrics light up in time with the song",
+      },
     ],
-    desc: "A web application that showcases a collection of shoes, allowing users to view, add, edit, and delete products. The application uses MongoDB for data storage, Express and Node.js for the backend, and EJS for rendering dynamic content. Bootstrap and GSAP are used for responsive design and animations. This project demonstrates my full-stack development skills and ability to create interactive web applications."
+  },
+  {
+    title: "Skying",
+    miniDesc: "It tells you if tonight's sky is worth going outside for.",
+    website: "https://skyingg.gauravsharma.cc/",
+    github: "https://github.com/gauravsharma2003/skying",
+    img: assetUrl("/assets/images/projects/skying.webp"),
+    link: "skying",
+    tech: ["JavaScript", "HTML", "CSS", "Cloudflare Workers", "Open-Meteo", "SunCalc"],
+    desc: "I love taking pictures of skies and clouds, so I wanted to know when a good sky was on its way. Skying tells me. Search for a place, and it scores tonight's sunset out of 100, gives you the reason, and shows the best time to go out. You can also see the whole week ahead.",
+    alt: "Skying gives the sunset in Bengaluru 91 out of 100, on a computer and on a phone",
+    sections: [
+      {
+        title: "Skies I've caught",
+        text: "I took all four of these. With Skying, I have a better idea of when to look up.",
+        skies: true,
+      },
+      {
+        title: "How it decides",
+        text: "Some high cloud is good news, because it catches the color. Low cloud is bad news, because it hides the horizon. Skying weighs both, adds the visibility, rain and humidity around sunset, and turns it all into one number. It's a forecast, not a promise. The sky has the final word.",
+        img: assetUrl("/assets/images/projects/skying-week.webp"),
+        alt: "A score for each of the next seven sunsets, with the cloud, visibility and rain behind today's score",
+      },
+    ],
+  },
+  {
+    title: "This Day That Year",
+    miniDesc: "What happened on this day, for all 366 days of the year.",
+    website: "https://thisdaythatyear.gauravsharma.cc/",
+    github: "https://github.com/gauravsharma2003/TDTY",
+    img: assetUrl("/assets/images/projects/this-day-that-year.webp"),
+    link: "this-day-that-year",
+    tech: ["Next.js", "React", "TypeScript", "Cloudflare Workers", "Wikipedia API"],
+    desc: "Open it, and you get one story that happened on today's date, a few years or a few thousand years ago. It checks the date where you are, so nobody gets yesterday's story. Every date has its own page, with more than 4,000 moments in total.",
+    alt: "The page for May 10 tells the story of the first recorded sunspot, on a computer and on a phone",
+    sections: [
+      {
+        title: "Where the stories come from",
+        text: "My scripts go through Wikipedia for every day of the year, score the events, and pick the ones worth telling. Then they check that no day is empty and that every story has a year, a text and a picture. Pick your birthday first. Everyone does.",
+        img: assetUrl("/assets/images/projects/this-day-that-year-dates.webp"),
+        alt: "A calendar to choose a date, and the page for December 17 with the first Saturnalia in Rome",
+      },
+    ],
   },
   {
     title: "Geet-Ify",
-    miniDesc: "A mobile music application built with React Native and Flask API, featuring song suggestions, playback controls, and a sleek user interface.",
+    miniDesc: "A music app for your phone that suggests songs as you type.",
     github: "https://github.com/gauravsharma2003/G-spotify",
     img: assetUrl("/assets/images/projects/Geet-Ify.webp"),
-    seoimg: "/assets/images/projects/Geet-Ify.webp",
     link: "geet-ify",
-    showOnHome: true,
     tech: [
       "React Native",
       "TypeScript",
@@ -38,17 +84,33 @@ const projectData = [
       "TSX",
       "Python"
     ],
-    "desc": "Geet-Ify is a sophisticated mobile music application developed using React Native and Flask API. It showcases my skills in reverse engineering and full-stack mobile development. The app features a user-friendly interface with a dropdown for song suggestions, enabling users to discover new music easily. Key functionalities include play and pause controls for seamless music playback. The frontend is built with React Native, utilizing JSX and TSX for component creation, while NativeWind ensures a responsive and attractive design. The backend is powered by a Flask API, demonstrating my proficiency in Python and RESTful service development."
+    desc: "Start typing, and Geet-Ify suggests songs. Pick one, and it plays. Underneath, a React Native app talks to a Flask API that I wrote in Python. Getting there took a fair bit of reverse engineering, which was half the fun.",
+    alt: "Geet-Ify plays a song on a phone",
   },
   {
-    title: "SehatSutra AI (Healthcare Solution)",
-    miniDesc:
-      "AI-powered healthcare system with Aptos blockchain integration for secure payments and real-time diagnostics.",
+    title: "Shoe-ping",
+    miniDesc: "A full online shoe store, from the first browse to the final order.",
+    github: "https://github.com/gauravsharma2003/ShoePing-Ecommerce",
+    img: assetUrl("/assets/images/projects/E-commerce.webp"),
+    link: "shoe-store",
+    tech: [
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "EJS",
+      "Bootstrap",
+      "GSAP"
+    ],
+    desc: "Shoe-ping is a complete online store: sign in, find a pair, fill the cart, place the order. I built the front end, the APIs for products, users and orders, and the database behind them. You can also add, edit and remove products.",
+    alt: "The Shoe-ping home page with a white sneaker",
+  },
+  {
+    title: "SehatSutra AI",
+    miniDesc: "An idea for making healthcare cheaper and easier to reach, with some help from AI.",
     github: "https://github.com/gauravsharma2003/SehatSutraAI",
     img: assetUrl("/assets/images/projects/sehatsutraAi.webp"),
-    seoimg: "/assets/images/projects/sehatsutraAi.webp",
     link: "sehat-sutra-ai",
-    showOnHome: true,
     tech: [
       "Aptos",
       "Gemini AI",
@@ -58,58 +120,53 @@ const projectData = [
       "Express",
       "MongoDB"
     ],
-    desc: "A healthcare solution integrating AI for real-time diagnostics and Aptos blockchain for secure, transparent payments. Built with React.js, Tailwind CSS for frontend, Node.js with Express for the backend, and MongoDB for data storage. The system aims to reduce healthcare costs and improve access in underserved communities."
+    desc: "SehatSutra AI starts from one question: can AI help to lower the cost of healthcare in underserved communities? The idea is to use Gemini for real-time diagnostics and the Aptos blockchain for secure, transparent payments. It's a concept, not a finished product.",
+    alt: "The SehatSutra AI home screen",
   },
   {
     title: "News App",
-    miniDesc:
-      "A news application that fetches and displays the latest news articles from various sources. The app uses a news API and presents the information in an organized manner.",
+    miniDesc: "The latest headlines from many sources, neatly sorted.",
     github: "https://github.com/gauravsharma2003/My-news-app",
     img: assetUrl("/assets/images/projects/news-app.webp"),
-    seoimg: "/assets/images/projects/news-app.webp",
     link: "news-app",
-    showOnHome: false,
     tech: [
       "JavaScript",
       "HTML",
       "CSS",
-      "API",
+      "a news API",
     ],
-    desc: "A news application that fetches and displays the latest news articles from various sources. The app uses a news API and presents the information in an organized manner. This project highlights my ability to work with APIs and build responsive web applications."
+    desc: "It collects the latest stories from a news API and sorts them by topic, so you can catch up in one place. A small project with a useful lesson: the layout decides what people read.",
+    alt: "The news app shows a sports story, a general story and a technology story",
   },
   {
     title: "Weather App",
-    miniDesc:
-      "A web application that provides real-time weather information for any location. It uses a weather API to fetch data and displays it in a user-friendly interface.",
+    miniDesc: "Type a city, get the weather. That's the whole app, and I like it that way.",
     website: "https://gauravsharma2003.github.io/My-Weather/",
     github: "https://github.com/gauravsharma2003/My-Weather",
     img: assetUrl("/assets/images/projects/weather-app.webp"),
-    seoimg: "/assets/images/projects/weather-app.webp",
     link: "weather-app",
-    showOnHome: false,
     tech: [
       "JavaScript",
       "HTML",
       "CSS",
-      "API",
+      "a weather API",
     ],
-    desc: "A web application that provides real-time weather information for any location. It uses a weather API to fetch data and displays it in a user-friendly interface. This project is developed using vanilla JavaScript, HTML, and CSS. It showcases my ability to work with APIs and create interactive web applications."
+    desc: "It shows real-time weather for any place you type, with humidity and wind speed. It's plain JavaScript, HTML and CSS, and it talks to a weather API. No menus, no fuss.",
+    alt: "The weather app shows 35 degrees in Delhi",
   },
   {
     title: "Snake Game",
-    miniDesc:
-      "A classic snake game developed using JavaScript, HTML, and CSS. The game features simple controls and an engaging gameplay experience.",
+    miniDesc: "The classic. Eat, grow, and try not to bite yourself.",
     github: "https://github.com/gauravsharma2003/Snake-game",
     img: assetUrl("/assets/images/projects/snake-game.webp"),
-    seoimg: "/assets/images/projects/snake-game.webp",
     link: "snake-game",
-    showOnHome: false,
     tech: [
       "JavaScript",
       "HTML",
       "CSS",
     ],
-    desc: "A classic snake game developed using JavaScript, HTML, and CSS. The game features simple controls and an engaging gameplay experience. This project demonstrates my skills in game development and front-end technologies."
+    desc: "Everyone should build Snake once. Mine is plain JavaScript, HTML and CSS, with simple controls and a score to beat. Good luck.",
+    alt: "A red snake moves towards an orange square",
   },
   
 ];

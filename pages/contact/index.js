@@ -1,116 +1,62 @@
-import { SubHeader, Animatify, SEO } from "../../components";
+import { useEffect, useRef } from "react";
 import { useForm, ValidationError } from "@formspree/react";
-import Head from "next/head";
-import Link from "next/link";
-import ArrowIcon from "../../components/ArrowIcon";
+import SEO from "../../components/SEO";
+import Mark from "../../components/Mark";
+import Go, { Arrow } from "../../components/Go";
+import CopyEmail from "../../components/CopyEmail";
 
 export default function Contact() {
   const [state, handleSubmit] = useForm("mpwazwgr");
-  if (state.succeeded) {
-    return <ThankYouMessage />;
-  }
-  return (
-    <div className="h-fit w-full">
-      <SEO
-        title="Contact Gaurav Sharma | Product Manager"
-        desc="Contact Gaurav Sharma about product-management opportunities, product work, or collaboration."
-        img="public/assets/images/seo/about.webp"
-      />
-      <Animatify>
-        <SubHeader
-          title="Contact Me"
-          eyebrow="Get in touch / Portfolio"
-          caption="Have a product question, project, or opportunity in mind? Send me a note."
-        />
-        <div className="px-10 md:px-32 relative z-10">
-          <div className="max-w-screen-xl mx-auto">
-            <form
-              onSubmit={handleSubmit}
-              className="bg-lightBgSecondaryColor dark:bg-bgSecondaryColor p-12 rounded-xl"
-            >
-              <label
-                htmlFor="email"
-                className="block text-lightTextColor dark:text-white text-3xl"
-              >
-                Email Address
-              </label>
-              <input
-                id="email"
-                type="email"
-                name="email"
-                className="block w-full text-lightTextColor dark:text-white text-xl p-6 outline-none bg-transparent border-2 border-bgColor dark:border-white my-6 rounded-xl"
-                placeholder="For e.g. sharmagauravxo@gmail.com"
-                spellCheck={false}
-              />
-              <ValidationError
-                prefix="Email"
-                field="email"
-                errors={state.errors}
-                className="block text-lightTextColor dark:text-white text-xl bg-white dark:bg-bgColor px-12 py-6 mb-6 rounded-xl"
-              />
-              <label
-                htmlFor="message"
-                className="block text-lightTextColor dark:text-white text-3xl"
-              >
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                placeholder="Type a message for e.g. You're hired! We can pay you whatever you want."
-                className="h-96 block w-full text-lightTextColor dark:text-white text-xl p-6 outline-none bg-transparent border-2 border-bgColor dark:border-white my-6 rounded-xl"
-              />
-              <ValidationError
-                prefix="Message"
-                field="message"
-                errors={state.errors}
-                className="block text-lightTextColor dark:text-white text-xl bg-white dark:bg-bgColor px-12 py-6 mb-6 rounded-xl"
-              />
-              <button
-                type="submit"
-                disabled={state.submitting}
-                className="inline-block mt-4 w-full md:w-fit text-dark:border-whitecenter md:text-left md:mr-4 px-8 py-2 text-white text-xl border-bgColor dark:border-white border-2 bg-bgColor dark:bg-transparent  rounded-xl"
-              >
-                Submit
-              </button>
-            </form>
-          </div>
-        </div>
-        <div className="px-6 sm:px-10 md:px-20 lg:px-32 mt-16">
-          <div className="max-w-screen-xl mx-auto border-t border-lightBgSecondaryColorTranslucent dark:border-bgSecondaryColor pt-6">
-            <p className="text-xs md:text-sm uppercase tracking-[0.22em] text-pink">Prefer email?</p>
-            <a href="mailto:sharmagauravxo@gmail.com" className="inline-block max-w-full mt-4 font-secondary text-[clamp(1.4rem,4.5vw,4rem)] leading-tight tracking-tight text-lightTextColor dark:text-white break-all sm:break-normal transition-colors hover:text-pink focus-visible:text-pink">
-              sharmagauravxo@gmail.com <ArrowIcon />
-            </a>
-          </div>
-        </div>
-      </Animatify>
-    </div>
-  );
-}
+  const form = useRef(null);
+  const title = useRef(null);
+  const isWrong = (field) => state.errors?.getFieldErrors(field).length > 0;
 
-function ThankYouMessage() {
+  // The result gets the focus: the thank-you title, or the field to correct.
+  useEffect(() => {
+    if (state.succeeded) title.current.focus();
+    else if (state.errors) (form.current.querySelector("[aria-invalid=true]") || form.current.querySelector("button")).focus();
+  }, [state.succeeded, state.errors]);
+
+  const submit = (event) => {
+    if (state.submitting) event.preventDefault();
+    else handleSubmit(event);
+  };
+
   return (
-    <div className="h-fit w-full">
-      <SubHeader
-        title="Contact Me"
-        eyebrow="Get in touch / Portfolio"
-        caption="Have a product question, project, or opportunity in mind? Send me a note."
+    <main id="main" tabIndex="-1">
+      <SEO
+        title="Contact Gaurav Sharma | Associate Product Manager"
+        desc="Say hello to Gaurav Sharma. Write to him about product roles, product work, a project, or a good song."
       />
-      <div className="px-10 md:px-32 relative z-10">
-        <div className="max-w-screen-xl mx-auto">
-          <div className="bg-bgSecondaryColor p-12 text-center">
-            <h1 className="text-white text-6xl ">
-              Thank <span className="text-border">you!</span>
-            </h1>
-            <div className="text-xl text-white mt-6 max-w-prose mx-auto">
-              {
-                "I've received your message, so expect to receive a response soon."
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+      {state.succeeded ? (
+        <section className="sec hero green" data-color="green">
+          <h1 ref={title} tabIndex="-1">Got it. Thank you!</h1>
+          <p>Your message is with me, and I&apos;ll write back soon.</p>
+          <Go href="/">Back to the home page</Go>
+        </section>
+      ) : (
+        <section className="sec hero pink" data-color="pink">
+          <h1>Let&apos;s talk</h1>
+          <p>Tell me what you&apos;re building, who you&apos;re hiring, or what you&apos;re stuck on. <Mark>There&apos;s no wrong reason to say hello</Mark>.</p>
+          <form ref={form} onSubmit={submit} action="https://formspree.io/f/mpwazwgr" method="POST">
+            <label htmlFor="email">Your email</label>
+            <input id="email" type="email" name="email" autoComplete="email" placeholder="you@example.com" spellCheck={false} required aria-invalid={isWrong("email")} aria-describedby="email-error" />
+            <ValidationError prefix="Email" field="email" errors={state.errors} id="email-error" className="wrong" role="alert" />
+            <label htmlFor="message">Your message</label>
+            <textarea id="message" name="message" placeholder="For example: You're hired! We can pay you whatever you want." required aria-invalid={isWrong("message")} aria-describedby="message-error" />
+            <ValidationError prefix="Message" field="message" errors={state.errors} id="message-error" className="wrong" role="alert" />
+            <ValidationError errors={state.errors} className="wrong" role="alert" />
+            <button className="go" type="submit" aria-disabled={state.submitting}>
+              <Arrow />{state.submitting ? "Sending" : "Send my message"}
+            </button>
+          </form>
+        </section>
+      )}
+      <section className="sec ink" data-color="ink">
+        <h2>Prefer your own inbox?</h2>
+        <p>Here&apos;s my address. One tap copies it.</p>
+        <CopyEmail />
+      </section>
+    </main>
   );
 }

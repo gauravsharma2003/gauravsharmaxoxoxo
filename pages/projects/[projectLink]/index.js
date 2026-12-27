@@ -1,139 +1,48 @@
-import { SubHeader, ProjectCards, Animatify, SEO } from "../../../components";
-import projectData from "../../../project-data";
 import Link from "next/link";
+import SEO from "../../../components/SEO";
+import Go from "../../../components/Go";
+import Clip from "../../../components/Clip";
+import Skies from "../../../components/Skies";
+import projectData from "../../../project-data";
 
-import { FiExternalLink } from "react-icons/fi";
-
-export default function Page({ project, randomProject }) {
-  return (
-    <div className="h-fit w-full">
-      <SEO
-        title={`${project.title} | Gaurav Sharma`}
-        desc={project.miniDesc}
-        img={project.seoimg}
-      />
-      <Animatify>
-        <SubHeader
-          title={project.title}
-          caption={project.miniDesc}
-          eyebrow="Project / Portfolio"
-        />
-        <div className="px-10 md:px-32">
-          <div className="relative z-10 max-w-screen-xl mx-auto">
-            <img
-              src={project.img}
-              alt={`${project.title} project preview`}
-              decoding="async"
-              className="w-full rounded-xl transition duration-300 hover:scale-105 shadow-2xl"
-            />
-          </div>
-        </div>
-        <div className="px-10 md:px-32">
-          <div className="relative z-20 max-w-screen-xl mx-auto">
-            <div className="grid md:grid-cols-[1fr_2px_0.6fr] mt-12">
-              <div className="py-12 md:pr-12">
-                <p className="text-xl leading-9 text-lightTextColor dark:text-white">{project.desc}</p>
-              </div>
-              <div className="h-full w-full bg-lightBgSecondaryColorTranslucent dark:bg-bgSecondaryColor"></div>
-              <div className="py-12 md:pl-12">
-                <div className="h-fit sticky top-28">
-                  <div className="text-lightTextColor dark:text-white text-2xl">
-                    Technologies used:
-                  </div>
-                  <div className="my-6">
-                    {project.tech.map((tech, index) => (
-                      <span
-                        key={`tech-index-${index}`}
-                        className="inline-block bg-lightBgSecondaryColor dark:bg-bgSecondaryColor text-lightTextColor dark:text-white text-lg md:text-sm px-2 py-1 mb-2 mr-2 rounded-xl"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="text-lightTextColor dark:text-white text-2xl">
-                    Check it out:
-                  </div>
-                  <div className="flex mt-6 gap-6">
-                    {project.website && (
-                      <Link href={project.website}>
-                        <a
-                          target="_blank"
-                          className={`block h-full w-full text-center px-8 py-2 text-white dark:text-bgColor text-xl border-lightTextColor dark:border-white border-2 bg-lightTextColor dark:bg-white rounded-xl transition shadow-none hover:shadow-xl hover:scale-105`}
-                        >
-                          Website
-                        </a>
-                      </Link>
-                    )}
-                    {project.github && (
-                      <Link href={project.github}>
-                        <a
-                          target="_blank"
-                          className={`block h-full w-full text-center px-8 py-2 text-lightTextColor dark:text-white text-xl border-lightTextColor dark:border-white border-2 rounded-xl transition shadow-none hover:shadow-xl hover:scale-105`}
-                        >
-                          GitHub
-                        </a>
-                      </Link>
-                    )}
-                  </div>
-                  <div className="w-full flex">
-                    {project?.apiDocs && (
-                      <Link href={project.apiDocs}>
-                        <a
-                          target="_blank"
-                          className={`mt-6 block h-full w-full text-center px-8 py-2 text-white dark:text-bgColor text-xl border-lightTextColor dark:border-white border-2 bg-lightTextColor dark:bg-white rounded-xl transition shadow-none hover:shadow-xl hover:scale-105`}
-                        >
-                          API Docs <FiExternalLink className="inline" />
-                        </a>
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <SubHeader
-          title="Next Project"
-          headingLevel={2}
-          eyebrow="Continue exploring / Portfolio"
-          caption="Another project from the portfolio, with more work available on the projects page."
-        />
-        <ProjectCards {...randomProject} />
-        <span className="relative z-10 block text-center mx-auto mt-16 text-lightTextColor dark:text-white text-xl skew">
-          {"There's more, "}
-          <Link href="/projects">
-            <a className="transition text-indigo hover:underline underline-offset-8">
-              click here to find out!
-            </a>
-          </Link>
-        </span>
-      </Animatify>
+export default function Project({ project, nextProject }) {
+  const links = (
+    <div className="gos">
+      {project.website && <Go href={project.website}>Try {project.title}</Go>}
+      {project.github && <Go href={project.github}>See the code on GitHub</Go>}
+      {nextProject ? <Go href={`/projects/${nextProject.link}`}>Next: {nextProject.title}</Go> : <Go href="/experience">See my full experience</Go>}
     </div>
+  );
+
+  return (
+    <main id="main" tabIndex="-1" key={project.link}>
+      <SEO title={`${project.title} | Gaurav Sharma`} desc={`${project.miniDesc} A project by Gaurav Sharma.`} />
+      <article className="sec hero orange" data-color="orange">
+        <Link href="/projects" prefetch={false}><a className="up">All projects</a></Link>
+        <h1>{project.title}</h1>
+        <p>{project.miniDesc}</p>
+        <img className="photo" src={project.img} width="1600" height="1000" alt={project.alt} />
+        <p>{project.desc}</p>
+        <p className="note">Built with {project.tech.join(", ")}.</p>
+        {!project.sections && links}
+      </article>
+      {project.sections?.map(({ title, text, img, alt, skies, ...clip }, index) => (
+        <section className="sec role orange" data-color="orange" key={title}>
+          <h2>{title}</h2>
+          <p>{text}</p>
+          {skies ? <Skies /> : img ? <img className="photo" src={img} width="1600" height="1000" alt={alt} loading="lazy" decoding="async" /> : <Clip {...clip} />}
+          {index === project.sections.length - 1 && links}
+        </section>
+      ))}
+    </main>
   );
 }
 
-export async function getStaticPaths(context) {
-  return {
-    paths: [...new Set(projectData.map((project) => project.link))].map(
-      (projectLink) => ({ params: { projectLink } })
-    ), //builds every project page at build time
-    fallback: false, //no page is created on demand
-  };
+export function getStaticPaths() {
+  return { paths: projectData.map(({ link }) => ({ params: { projectLink: link } })), fallback: false };
 }
 
-export async function getStaticProps({ params }) {
-  let { projectLink } = params,
-    index = 0,
-    project = projectData.find((project) => {
-      index++;
-      return project.link === projectLink;
-    }),
-    randomProject = projectData[index < projectData.length ? index : 0];
-
-  return {
-    props: {
-      project,
-      randomProject,
-    },
-  };
+export function getStaticProps({ params }) {
+  const index = projectData.findIndex(({ link }) => link === params.projectLink);
+  return { props: { project: projectData[index], nextProject: projectData[index + 1] || null } };
 }

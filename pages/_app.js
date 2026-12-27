@@ -1,51 +1,58 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Head from "next/head";
-import Header from "../components/Header";
+import Link from "next/link";
 import Footer from "../components/Footer";
+import useClickSounds from "../components/clickSounds";
 import assetUrl from "../asset-url";
 import "../styles/globals.css";
 
-export default function MyApp({ Component, pageProps }) {
+export default function MyApp({ Component, pageProps, router }) {
+  const isHome = router.pathname === "/";
+
+  // Gives the page the color of the section in the middle of the screen.
   useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const applyTheme = () => {
-      const saved = localStorage.getItem("theme");
-      document.documentElement.classList.toggle(
-        "dark",
-        saved ? saved === "dark" : media.matches
-      );
-    };
+    const sections = [...document.querySelectorAll("[data-color]")];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) target.toggleAttribute("data-near", isIntersecting);
+        const current = sections.filter((section) => section.hasAttribute("data-near")).pop();
+        if (current) document.documentElement.dataset.now = current.dataset.color;
+      },
+      { rootMargin: "-38% 0px -46% 0px" }
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [router.asPath]);
 
-    applyTheme();
-    media.addEventListener("change", applyTheme);
-    return () => media.removeEventListener("change", applyTheme);
-  }, []);
+  // After a page change, the keyboard and the screen reader start at the new content.
+  const firstPage = useRef(true);
+  useEffect(() => {
+    if (!firstPage.current) document.getElementById("main").focus({ preventScroll: true });
+    firstPage.current = false;
+  }, [router.asPath]);
 
-  const changeTheme = () => {
-    const nextTheme = document.documentElement.classList.contains("dark")
-      ? "light"
-      : "dark";
-    localStorage.setItem("theme", nextTheme);
-    document.documentElement.classList.toggle("dark", nextTheme === "dark");
-  };
+  useClickSounds();
 
   return (
     <>
       <Head>
-        <link rel="icon" type="image/png" sizes="64x64" href={assetUrl("/assets/images/favicon-portrait.png")} />
-        <link rel="preload" href={assetUrl("/assets/fonts/SulphurPoint-Bold.woff")} as="font" type="font/woff" crossOrigin="anonymous" />
-        <link rel="preload" href={assetUrl("/assets/fonts/Marcellus.woff")} as="font" type="font/woff" crossOrigin="anonymous" />
-        <style dangerouslySetInnerHTML={{ __html: `
-          @font-face { font-family: "Sulphur Point"; src: url("${assetUrl("/assets/fonts/SulphurPoint-Bold.woff")}") format("woff"); font-display: swap; }
-          @font-face { font-family: "Marcellus"; src: url("${assetUrl("/assets/fonts/Marcellus.woff")}") format("woff"); font-display: swap; }
-        ` }} />
+        <link rel="icon" type="image/png" sizes="192x192" href={assetUrl("/assets/images/favicon-portrait.png")} />
+        <link rel="preload" href={assetUrl("/assets/fonts/Onest-latin.woff2")} as="font" type="font/woff2" crossOrigin="anonymous" />
+        <style dangerouslySetInnerHTML={{ __html: `@font-face { font-family: Onest; src: url("${assetUrl("/assets/fonts/Onest-latin.woff2")}") format("woff2"); font-weight: 400 600; font-display: swap; }` }} />
       </Head>
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <Header changeTheme={changeTheme} />
-      <main id="main-content" className="min-h-screen">
+      <a className="skip" href="#main">Skip to content</a>
+      <div className={isHome ? "page home" : "page"}>
+        <header className="bar">
+          <Link href="/" prefetch={false}>
+            <a className="brand">
+              {!isHome && <img src={assetUrl("/assets/images/portrait.webp")} width="36" height="36" alt="" />}
+              Gaurav Sharma
+            </a>
+          </Link>
+        </header>
         <Component {...pageProps} />
-      </main>
-      <Footer />
+        <Footer />
+      </div>
     </>
   );
 }

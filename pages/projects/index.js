@@ -1,40 +1,31 @@
-import { SubHeader, ProjectCards, Animatify, SEO } from "../../components";
-import projectData from "../../project-data";
 import Link from "next/link";
+import SEO from "../../components/SEO";
+import Mark from "../../components/Mark";
+import projectData from "../../project-data";
 
 export default function Projects() {
   return (
-    <div className="h-fit w-full">
+    <main id="main" tabIndex="-1">
       <SEO
-        title="Software Projects | Gaurav Sharma"
-        desc="Explore software projects by Gaurav Sharma, including an e-commerce app, a React Native music app, an AI healthcare concept, and smaller web apps. Source code is linked where available."
-        img="/assets/images/seo/about.webp"
+        title="Software Projects and Apps | Gaurav Sharma"
+        desc="Apps by Gaurav Sharma: the Wavify music player, the Skying sunset forecast, This Day That Year, an online store and more, with source code."
       />
-      <SubHeader
-        title="My Projects"
-        eyebrow="Selected builds / Portfolio"
-        caption="Web and mobile products I have built, including personal projects and client work."
-      />
-      <div className="grid grid-cols-1 gap-24">
-        <Animatify>
-          {projectData.map((props, index) => (
-            <ProjectCards key={`project-card-${index}`} {...props} />
+      <section className="sec hero orange" data-color="orange">
+        <h1>Things I&apos;ve built</h1>
+        <p>Some of these make a day a little easier. Some were just <Mark>a good excuse to learn something</Mark>. I like both kinds.</p>
+        <p>Start with Wavify, and turn your sound on.</p>
+        <div className="tiles">
+          {projectData.map(({ link, img, alt, title, miniDesc }, index) => (
+            <Link href={`/projects/${link}`} key={link} prefetch={false}>
+              <a className="tile">
+                <img src={img} width="1600" height="1000" alt={alt} loading={index ? "lazy" : undefined} decoding="async" />
+                <h2>{title}</h2>
+                <p>{miniDesc}</p>
+              </a>
+            </Link>
           ))}
-        </Animatify>
-      </div>
-      <Animatify>
-        <span className="relative z-10 block text-center mx-auto mt-16 text-lightTextColor dark:text-white text-xl skew">
-          {"There's more, "}
-          <Link href="https://github.com/gauravsharma2003">
-            <a
-              className="transition text-indigo hover:underline underline-offset-8"
-              target="_blank"
-            >
-              click here to find out!
-            </a>
-          </Link>
-        </span>
-      </Animatify>
-    </div>
+        </div>
+      </section>
+    </main>
   );
 }

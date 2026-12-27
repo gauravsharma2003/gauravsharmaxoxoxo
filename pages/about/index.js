@@ -1,63 +1,45 @@
-import Link from "next/link";
+import SEO from "../../components/SEO";
+import Mark from "../../components/Mark";
+import Go from "../../components/Go";
 import assetUrl from "../../asset-url";
-import {
-  GallerySection,
-  SubHeader,
-  SkillsSection,
-  Animatify,
-  SEO,
-} from "../../components";
 
 export default function About() {
   return (
-    <div className="w-full pt-4 h-fit">
+    <main id="main" tabIndex="-1">
       <SEO
         title="About Gaurav Sharma | Associate Product Manager at Paytm"
-        desc="Gaurav Sharma is an Associate Product Manager at Paytm with two years of product experience across Paytm and Times Internet. B.Tech in Information Technology, completed in 2026."
-        img="public/assets/images/seo/about.webp"
+        desc="Gaurav Sharma is an Associate Product Manager at Paytm, two years into product. He makes music, photographs clouds and builds small apps."
         isProfile
       />
-      <Animatify>
-        <div className="px-6 sm:px-10 md:px-20 lg:px-32 pb-12 pt-16 md:pt-24">
-          <div className="md:grid md:grid-cols-[minmax(0,1fr)_minmax(14rem,0.45fr)] md:items-center gap-10 max-w-screen-xl mx-auto border-t border-lightBgSecondaryColorTranslucent dark:border-bgSecondaryColor pt-6 md:pt-8">
-            <div>
-              <div className="relative z-10">
-                <p className="text-xs md:text-sm uppercase tracking-[0.22em] text-pink">Associate Product Manager / Paytm</p>
-                <h1 className="mt-4 font-secondary text-[clamp(2.5rem,5vw,4.75rem)] leading-[1.06] tracking-[-0.035em] text-lightTextColor dark:text-white">
-                  Gaurav Sharma
-                </h1>
-                <p className="block mt-7 max-w-2xl text-base md:text-lg leading-relaxed text-lightTextColor dark:text-white">
-                  I’m an Associate Product Manager at Paytm, where I turn customer needs and
-                  business goals into product decisions teams can ship. Before Paytm, I worked
-                  on consumer products at Times Internet. I bring two years of product experience
-                  across both organizations, from discovery and prioritization through delivery.
-                  I completed my B.Tech in Information Technology in 2026, giving me the
-                  engineering fluency to work closely with technical teams while keeping the
-                  focus on users and measurable outcomes.
-                </p>
-
-                <Link href="/resume">
-                  <a
-                    className={`inline-block mt-8 w-full md:w-fit text-center md:text-left md:mr-4 px-8 py-2 text-xl border-lightTextColor dark:border-white border-2 bg-lightTextColor dark:bg-white text-white dark:text-bgColor rounded-xl transition shadow-none hover:shadow-xl hover:scale-105`}
-                  >
-                    Check out Resume
-                  </a>
-                </Link>
-              </div>
-            </div>
-            <div className="hidden md:block">
-              <img
-                src={assetUrl("/assets/images/seo/gaurav.webp")}
-                alt="Portrait of Gaurav Sharma"
-                decoding="async"
-                className="w-full mx-auto shadow-2xl rounded-xl"
-              />
-            </div>
-          </div>
-        </div>
-        <SubHeader title="Why hire me?" headingLevel={2} eyebrow="How I work / Portfolio" caption="AI product thinking, measurable automation, and the judgment to turn new capabilities into useful experiences." />
-        <SkillsSection />
-      </Animatify>
-    </div>
+      <section className="sec hero pink" data-color="pink">
+        <h1>A little more about me</h1>
+        <p>I&apos;m Gaurav. I studied Information Technology, found out that <Mark>I liked the people side of software</Mark> as much as the code, and ended up in product. Now I&apos;m at Paytm, building AI agents that book travel by voice.</p>
+        <p>I live in Delhi. So far I&apos;ve worked close to home, in Noida and Gurgaon.</p>
+        <img className="photo" src={assetUrl("/assets/images/seo/gaurav.webp")} width="1000" height="1000" alt="Gaurav Sharma sits by a window with a phone and a laptop" />
+      </section>
+      <section className="sec blue" data-color="blue">
+        <h2>What I&apos;m like to work with</h2>
+        <p>I ask a lot of questions, mostly &ldquo;who is this for?&rdquo; and &ldquo;how will we know it worked?&rdquo; I like to <Mark>look at the data before I have an opinion</Mark>, and I&apos;m happy to change that opinion when the data does.</p>
+        <p>I&apos;m also easy to reach. Send me a message, and I&apos;ll get back to you.</p>
+        <Go href="/experience">See my full experience</Go>
+      </section>
+      <section className="sec pink" data-color="pink">
+        <h2>Music</h2>
+        <p>I listen to a lot of music, and I make some too. It even finds its way into my code: <Mark>two of the apps I&apos;ve built are music players</Mark>. Geet-Ify came first. Wavify is the newer one, and it blends songs like a DJ.</p>
+        <Go href="/projects/wavify">Hear Wavify blend two songs</Go>
+      </section>
+      <section className="sec blue" data-color="blue">
+        <h2>Clouds</h2>
+        <p>I take a lot of pictures of clouds. <Mark>This one looked back at me</Mark>.</p>
+        <img className="photo" src={assetUrl("/assets/images/skies/eyes.webp")} width="1200" height="750" alt="Two orange gaps in dark evening clouds look like a pair of eyes" loading="lazy" decoding="async" />
+        <p>I also built Skying, an app that tells me when the next good sky is coming.</p>
+        <Go href="/projects/skying">See how Skying knows</Go>
+      </section>
+      <section className="sec orange" data-color="orange">
+        <h2>Small apps</h2>
+        <p>I still love to program in my free time. The best projects start with something small that bothers me, and end with <Mark>an app that makes the day easier</Mark>.</p>
+        <Go href="/projects">See the apps I&apos;ve built</Go>
+      </section>
+    </main>
   );
 }
