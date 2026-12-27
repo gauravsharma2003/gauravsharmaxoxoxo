@@ -72,7 +72,7 @@ const caseStudies = [
     fares: true,
     outcome:
       "Often, the winner is not the cheapest site. It's the cheapest one that people trust.",
-    headings: ["The question", "What I heard", "What I recommended"],
+    headings: ["The question", "What I heard"],
     challenge:
       "Many people open Paytm every day to pay. Would they also book a flight there? In September 2026, I talked to three people who travel several times a year, and asked how they plan and book.",
     approach: [
@@ -81,8 +81,12 @@ const caseStudies = [
       "Trips abroad raise the bar. People look harder at baggage, meals and timing, and take fewer risks.",
       "One good trip changes a lot. A longtime Paytm user made a first flight booking, it went well, and now they look there first.",
     ],
-    learnings:
-      "Prove trust right where people compare prices. Get the first booking right, because it wins the next one. Keep the screen simple, with no banners in the way of a big purchase.",
+    learnings: [
+      ["Trust belongs to a task, not to a brand.", "People trust Paytm with their money every day, but that trust doesn't carry over to a flight by itself. Travel has to earn its own."],
+      ["Design is a sign of trust.", "One person was clear: a booking page must not look shady. A clean, honest screen tells people that their money is safe."],
+      ["People compare to calm a doubt, not only to save money.", "They check other apps even when they like the first one. Answer the doubt on the page, and they have less reason to leave."],
+      ["An offer gets people to try. One good trip gets them to stay.", "That makes the first booking worth far more than its price."],
+    ],
   },
   {
     slug: "whos-that-ipl-game",

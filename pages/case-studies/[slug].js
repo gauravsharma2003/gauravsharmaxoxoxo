@@ -9,7 +9,7 @@ import assetUrl from "../../asset-url";
 import caseStudies from "../../case-study-data";
 
 export default function CaseStudy({ study, nextStudy }) {
-  const [problem, work, lesson = "What I learned"] = study.headings || ["The problem", "What I did"];
+  const [problem, work] = study.headings || ["The problem", "What I did"];
   const next = nextStudy ? <Go href={`/case-studies/${nextStudy.slug}`}>Next: {nextStudy.title}</Go> : <Go href="/experience">See my full experience</Go>;
 
   return (
@@ -44,8 +44,10 @@ export default function CaseStudy({ study, nextStudy }) {
         </section>
         {study.learnings && (
           <section className="sec role green" data-color="green">
-            <h2>{lesson}</h2>
-            <p>{study.learnings}</p>
+            <h2>What I learned</h2>
+            {Array.isArray(study.learnings)
+              ? <ul className="points">{study.learnings.map(([insight, why]) => <li key={insight}><b>{insight}</b> {why}</li>)}</ul>
+              : <p>{study.learnings}</p>}
             {next}
           </section>
         )}
