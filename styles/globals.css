@@ -10,6 +10,7 @@
   --ink: #1c1c1b;
   --soft: #5b5c5a;
   --block: #dfdfdd;
+  --rest: color-mix(in oklab, var(--soft) 45%, var(--card)); /* the quiet part of a picture, still easy to see */
   /* Each section has a strong color and a tint for its highlighter. */
   --blue: #2352e0;   --blue-tint: #cfdbff;
   --green: #0a7a43;  --green-tint: #c4ecd3;
@@ -101,7 +102,7 @@ main { display: block; min-height: 70vh; }
 
 /* Link: the circle of the arrow opens into a full button */
 .go { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 14px; min-height: 48px; margin-top: 24px; padding-right: clamp(16px, 5.5vw, 24px); border-radius: 24px; font-size: clamp(16px, 4.6vw, 18px); font-weight: 600; line-height: 1.2; text-align: left; text-decoration: none; transition: color 0.3s, transform 0.3s var(--spring); }
-.go::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 24px; background: var(--ink); clip-path: inset(0 calc(100% - 48px) 0 0 round 24px); transition: clip-path 0.5s var(--ease), background 0.5s; }
+.go::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 24px; background: var(--ink); clip-path: inset(calc(50% - 24px) calc(100% - 48px) calc(50% - 24px) 0 round 24px); transition: clip-path 0.5s var(--ease), background 0.5s; }
 .go svg { flex: none; width: 20px; height: 20px; margin: 14px; fill: var(--bg); stroke: var(--bg); stroke-width: 10; transition: transform 0.5s var(--spring); }
 :is(.sec, .part):is([data-near], :hover) .go::before { background: var(--c); }
 .go:active { transform: scale(0.97); }
@@ -114,11 +115,71 @@ main { display: block; min-height: 70vh; }
 .tiles { display: grid; gap: 18px; margin-top: 40px; }
 .tile { display: block; padding: 24px; border-radius: 14px; background: var(--card); text-decoration: none; transition: transform 0.4s var(--spring); }
 .tile p { margin-top: 8px; font-size: 18px; color: var(--soft); }
-.tile strong { display: block; margin-bottom: 10px; font-size: 44px; font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; color: var(--c); }
-.sec .tile h2 { font-size: 24px; color: var(--ink); background: linear-gradient(var(--t), var(--t)) no-repeat 0 100%/0 0.36em; transition: background-size 0.5s var(--ease); display: inline; }
+.tile strong { display: block; margin-bottom: 10px; font-size: clamp(34px, 10.4vw, 44px); font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; color: var(--c); }
+.sec .tile :is(h2, h3) { font-size: 24px; color: var(--ink); background: linear-gradient(var(--t), var(--t)) no-repeat 0 100%/0 0.36em; transition: background-size 0.5s var(--ease); display: inline; }
+.tile img, .shot .photo { background: var(--t); }
+.tile :is(h2, h3) svg { width: 20px; height: 20px; margin-left: 4px; vertical-align: -2px; fill: var(--c); stroke: var(--c); stroke-width: 10; }
 .tile img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; margin-bottom: 20px; border-radius: 8px; }
+.shirt { display: block; width: 100%; border-radius: 8px; background: var(--t); fill: var(--blue); }
+.shirt text { font-size: 62px; font-weight: 700; letter-spacing: -0.04em; text-anchor: middle; fill: var(--card); }
+.shirt g { transform-box: fill-box; transform-origin: center; }
+.tile .shirt { margin-bottom: 20px; }
+.proof .shirt + p { margin-top: 20px; font-weight: 600; }
 .tile:active { transform: scale(0.98); }
-.sec .tile:is(:active, :focus-visible) h2 { background-size: 100% 0.36em; }
+.sec .tile:is(:active, :focus-visible) :is(h2, h3) { background-size: 100% 0.36em; }
+
+.sec > .tile { margin-top: 32px; }
+.tile .meter { display: block; position: relative; height: 40px; margin: 4px 0 18px; border-radius: 14px; background: var(--block); overflow: hidden; }
+.tile .meter::before { content: ""; position: absolute; inset: 0 calc(100% - var(--to) * 1%) 0 0; border-radius: 14px; background: var(--c); }
+.tile .meter::after { content: ""; position: absolute; inset: 0 auto 0 calc(var(--from) * 1% - 3px); width: 3px; background: var(--card); }
+.few { grid-template-columns: 1fr 1fr; gap: 14px; }
+.few .tile { padding: 12px 12px 16px; }
+.few .tile img { margin-bottom: 12px; }
+.sec .few .tile h3 { font-size: 18px; }
+.next { margin-top: 64px; }
+
+/* Voice: a spoken sentence becomes a ticket */
+.talk { margin-top: 32px; padding: clamp(18px, 5vw, 24px); border-radius: 14px; background: var(--t); }
+.talk p { margin: 0; }
+.said { width: fit-content; max-width: 420px; margin-left: auto !important; padding: 16px 20px; border-radius: 22px 22px 6px 22px; background: var(--c); color: var(--bg); font-weight: 500; line-height: 1.4; }
+.wave { display: inline-flex; align-items: center; gap: 3px; height: 20px; margin-right: 10px; vertical-align: 1px; }
+.wave i { width: 3px; height: 40%; border-radius: 2px; background: currentColor; }
+.wave i:nth-child(2n) { height: 80%; }
+.wave i:nth-child(3) { height: 100%; }
+.ticket { position: relative; margin-top: 22px; border-radius: 14px; background: var(--card); }
+.ticket p { display: flex; align-items: center; gap: 4px 12px; padding: 20px clamp(16px, 5vw, 24px); }
+.ticket b { font-size: clamp(24px, 7vw, 32px); letter-spacing: -0.03em; line-height: 1.2; }
+.way { flex: 1; display: flex; align-items: center; gap: 10px; }
+.way::before, .way::after { content: ""; flex: 1; height: 2px; border-radius: 1px; background: var(--block); }
+.way svg { width: 26px; height: 26px; fill: var(--c); }
+.ticket p + p { flex-wrap: wrap; border-top: 2px dashed var(--t); font-size: 16px; color: var(--soft); }
+.ticket p + p::before, .ticket p + p::after { content: ""; position: absolute; width: 20px; height: 20px; margin-top: -21px; align-self: flex-start; border-radius: 50%; background: var(--t); }
+.ticket p + p::before { left: -10px; }
+.ticket p + p::after { right: -10px; }
+.ticket strong { margin-left: auto; font-weight: 600; color: var(--c); }
+.talk-under + .note { margin-top: 0; }
+.talk-under + .note + p { margin-top: 40px; }
+
+/* Proof: one number, and a picture that explains it */
+.proof { margin-top: 32px; padding: clamp(20px, 5vw, 24px); border-radius: 14px; background: var(--card); }
+.proof + .proof { margin-top: 18px; }
+.proof .logo { margin: 0; }
+.proof .logo:not(.full) { padding: 0; height: 40px; border-radius: 0; background: none; }
+@media (prefers-color-scheme: dark) { .proof .logo:not(.full) { padding: 0 12px; border-radius: 10px; background: #fff; } }
+.proof .logo.full img { height: 40px; border-radius: 10px; }
+.proof .logo.full { height: 40px; }
+.proof .big { margin-top: 20px; font-size: 56px; }
+.proof .shift { margin-top: 0; }
+.proof .shift::before { color: var(--c); }
+.proof .shift i::after { background: var(--card); }
+.proof .big:first-child { margin-top: 4px; }
+.proof .big + p { margin-top: 10px; }
+.cases { display: block; width: 100%; margin-top: 26px; fill: var(--rest); }
+.cases .done { fill: var(--c); transform-origin: 0 0; }
+.days { display: grid; gap: 8px; margin-top: 24px; font-size: 16px; color: var(--soft); }
+.days i { height: 22px; border-radius: 7px; background: var(--rest); transform-origin: 0 50%; }
+.days b { display: flex; align-items: center; gap: 12px; height: 22px; font-size: 18px; color: var(--ink); }
+.days b::before { content: ""; width: var(--w, 4.17%); height: 100%; border-radius: 4px; background: var(--c); }
 
 /* Experience path: the width of a step is the time in the role */
 .path { margin-top: 34px; }
@@ -182,6 +243,11 @@ html:not(.js) :is(.bars, .under) { display: none; }
 .socials a:active svg { transform: scale(0.92); }
 
 /* Detail pages */
+.result { margin-top: 8px; font-weight: 600; }
+.shot { display: block; }
+.shot .photo { margin-top: 24px; transition: transform 0.4s var(--spring); }
+.shot:active .photo { transform: scale(0.98); }
+.roles a { text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--c); }
 .points { margin: 18px 0 0; padding-left: 1.1em; }
 .points li { margin-top: 10px; padding-left: 0.2em; text-wrap: pretty; }
 .points li::marker { color: var(--c); }
@@ -192,7 +258,7 @@ html:not(.js) :is(.bars, .under) { display: none; }
 .photo { width: 100%; height: auto; margin-top: 32px; border-radius: 14px; }
 .photo + * { margin-top: 28px; }
 .photo + .note { margin-top: 12px; }
-.big { margin-top: 28px; font-size: 72px; font-weight: 600; line-height: 1; letter-spacing: -0.045em; color: var(--c); }
+.big { margin-top: 28px; font-size: clamp(48px, 15vw, 72px); font-weight: 600; line-height: 1; letter-spacing: -0.045em; color: var(--c); }
 .up { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; color: var(--soft); text-underline-offset: 5px; }
 
 /* Sky photos: the open one is wide, the others wait beside it */
@@ -242,7 +308,8 @@ footer a:is(:hover, :active, :focus-visible, [aria-current]) { color: var(--ink)
   .go:not([aria-disabled="true"]):hover::before { clip-path: inset(0 0 0 0 round 24px); }
   .go:not([aria-disabled="true"]):hover svg { transform: translateX(4px); }
   .tile:hover { transform: translateY(-4px); }
-  .sec .tile:hover h2 { background-size: 100% 0.36em; }
+  .sec .tile:hover :is(h2, h3) { background-size: 100% 0.36em; }
+  .shot:hover .photo { transform: translateY(-4px); }
   .step:hover { transform: scaleY(1.04); }
   .bars button:hover { scale: 1 1.05; }
   .stack a:hover img { transform: translateY(-10px) rotate(-1.5deg); }
@@ -259,6 +326,17 @@ footer a:is(:hover, :active, :focus-visible, [aria-current]) { color: var(--ink)
   /* Start states exist only with JavaScript, so the page is complete without it. Text never waits for a scroll. */
   .js mark { background-size: 0 100%; transition: background-size 0.9s var(--ease); }
   .js mark[data-seen] { background-size: 100% 100%; }
+  .js .talk:not([data-seen]) :is(.said, .ticket) { opacity: 0; }
+  .js .talk[data-seen] .said { animation: say 0.45s var(--spring) both; }
+  .js .talk[data-seen] .said span:not(.wave) { animation: word 0.3s calc(var(--i) * 80ms + 150ms) both; }
+  .js .talk[data-seen] .wave i { animation: speak 0.42s 150ms ease-in-out calc(var(--n) * 0.2) alternate; }
+  .js .talk[data-seen] .ticket { animation: print 0.7s calc(var(--n) * 80ms + 200ms) var(--spring) both; }
+  .cases .done { transition: transform 1.5s steps(9); }
+  .js .proof:not([data-seen]) .done { transform: scaleY(0); }
+  .days i, .days b::before { transition: transform 0.8s var(--ease); }
+  .days i:nth-child(2) { transition-delay: 0.12s; }
+  .days i:nth-child(3) { transition-delay: 0.24s; }
+  .js .proof:not([data-seen]) .days i { transform: scaleX(0); }
   .js .shift:not([data-seen]) { --p: var(--from); --n: var(--from); }
   .js .stack:not([data-seen]) a:nth-child(1) { transform: translateX(calc(100% + 12px)) rotate(-7deg); }
   .js .stack:not([data-seen]) a:nth-child(2) { transform: rotate(2deg); }
@@ -267,6 +345,9 @@ footer a:is(:hover, :active, :focus-visible, [aria-current]) { color: var(--ink)
   .js .skies:not([data-seen]) button { flex-grow: 1; }
   .js .socials:not([data-seen]) svg { background: var(--block); fill: var(--ink); }
   .face span { animation: pop 0.8s var(--spring); }
+  .proof .shirt g { animation: pop 0.8s var(--spring); }
+  .tile .shirt g { transition: transform 0.4s var(--spring); }
+  .tile:is(:hover, :focus-visible) .shirt g { transform: rotate(-5deg); }
 
   .js .face { position: sticky; top: 12px; transition: transform 0.4s var(--ease), box-shadow 0.4s; }
   .js .home .brand { transition: transform 0.4s var(--ease); }
@@ -280,6 +361,10 @@ footer a:is(:hover, :active, :focus-visible, [aria-current]) { color: var(--ink)
     .sec.hero > * { animation: none; }
   }
 }
+@keyframes say { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
+@keyframes word { from { opacity: 0.25; } }
+@keyframes speak { to { transform: scaleY(0.35); } }
+@keyframes print { from { opacity: 0; transform: translateY(-26px) scale(0.97); } }
 @keyframes pop { from { transform: scale(0.8); } }
 @keyframes rise { from { translate: 0 16px; } }
 @keyframes nudge { 55% { transform: none; } to { transform: translateX(52px); } }
@@ -291,13 +376,14 @@ footer a:is(:hover, :active, :focus-visible, [aria-current]) { color: var(--ink)
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 @media (prefers-color-scheme: dark) {
-  :is(.face, .brand) img { filter: brightness(0.88); }
+  :is(.face, .brand, .tile, .stack, .shot) img { filter: brightness(0.88); }
+  .logo.full { box-shadow: 0 0 0 1px var(--edge); }
 }
 /* High contrast themes remove backgrounds, so shapes get borders and system colors. */
 @media (forced-colors: active) {
   mark { color: CanvasText; }
   .bar { background: Canvas; }
-  .step, .bars button, .shift i, .mail, .tile { border: 2px solid ButtonText; }
+  .step, .bars button, .shift i, .mail, .tile, .said, .ticket, .proof, .days i { border: 2px solid ButtonText; }
   .step[aria-pressed="true"], .shift i::before { background: Highlight; forced-color-adjust: none; }
   .go svg { fill: LinkText; stroke: LinkText; }
 }

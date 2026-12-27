@@ -43,6 +43,11 @@ def bars():
     return '<div class="bars">' + "".join(f'<b><i style="width:{n * 13}px"></i>{n}%</b>' for n in (18, 65)) + "</div>"
 
 
+def shirt():
+    path = re.search(r'path = "([^"]+)"', (ROOT / "components/Jersey/index.js").read_text())[1]
+    return f'<svg class="shirt" viewBox="0 0 256 256"><path d="{path}"/><text x="128" y="150">93</text></svg>'
+
+
 def phones():
     names = ("wavify", "skying", "this-day-that-year")
     return "".join(picture(f"projects/small/{name}", 462 + i * 222, 24 + i * 62, 316) for i, name in enumerate(names))
@@ -54,9 +59,10 @@ CARDS = {
     "experience": ("blue", steps() + text("My experience, so far", "From intern at Times Internet to voice AI agents at Paytm.", 78, 500, 34)),
     "about": ("pink", picture("seo/gaurav", 570, 0, 630) + text("A little more about me", "Music, clouds, small apps, and what I'm like to work with.", 78, 450, 34)),
     "contact": ("yellow", text("Let's talk", "There's no wrong reason to say hello.", 200, 1072, 44)),
-    "case-studies": ("green", text("The problem, what I did, and <mark>what came of it</mark>", "Six product case studies", 88)),
-    "case-studies-defence-hq": ("green", '<div class="globe"></div>' + text("Defence HQ", "The world's conflicts, as dots on one map.", 78, 440, 36)),
-    "case-studies-toi-app-games-funnel-optimization": ("green", bars() + text("Games funnel conversion in the TOI App", "Over eight months", 56, line_size=32)),
+    "case-studies": ("green", text("The problem, what I did, and <mark>what came of it</mark>", "Seven product case studies", 88)),
+    "case-studies-defence-hq": ("green", '<div class="globe"></div>' + text("Defence HQ", "The world's conflicts on one map, built in three days.", 78, 440, 36)),
+    "case-studies-toi-app-games-funnel-optimization": ("green", bars() + text("Players who finish and come back", "Times of India App, over eight months", 56, line_size=32)),
+    "case-studies-whos-that-ipl-game": ("green", shirt() + text("Who's That?", "An IPL game that failed, and what we learned from it.", 92, 500, 36)),
     "case-studies-consumer-app-retention": ("green", text("+13%", "Overall app retention, with games that give people a good reason to come back", 220, 1000, 42)),
     "case-studies-toi-app-homepage-redesign": ("green", text("Helping readers <mark>find their story faster</mark> on a very busy front page", "TOI App homepage redesign", 82)),
     "case-studies-news-personalization-product-operations": ("green", text("Turning what readers do into <mark>stories they are more likely to care about</mark>", "News personalisation", 78)),
@@ -98,6 +104,7 @@ h1:has(mark) { line-height: 1.27; }
 .steps i:last-child::after { content: ""; position: absolute; left: 50%; top: -72px; width: 48px; height: 48px; margin-left: -24px; border-radius: 50%; background: #ffe27a; }
 .bars { position: absolute; left: 64px; top: 148px; } .bars b { display: flex; align-items: center; gap: 22px; height: 108px; margin-bottom: 14px; font-size: 104px; font-weight: 600; letter-spacing: -.04em; }
 .bars i { height: 100%; border-radius: 18px; background: #c4ecd3; } .bars b:first-child { opacity: .75; }
+.shirt { position: absolute; right: 40px; top: 20px; width: 560px; fill: #c4ecd3; } .shirt text { font-size: 62px; font-weight: 700; letter-spacing: -.04em; text-anchor: middle; fill: #0a7a43; }
 .globe { position: absolute; right: -170px; top: -95px; width: 824px; height: 824px; border-radius: 50%; background: #fff url(assets/images/defence-hq.webp) -228px -45px / 1280px; }
 """
 
@@ -118,7 +125,7 @@ def make():
         sheet = Image.open(shot).convert("RGB")
     assert sheet.size == (1200, 630 * len(CARDS)), sheet.size
     for index, name in enumerate(CARDS):
-        sheet.crop((0, 630 * index, 1200, 630 * (index + 1))).save(SHARE / f"{name}.jpg", quality=88, optimize=True, progressive=True, subsampling=0)
+        sheet.crop((0, 630 * index, 1200, 630 * (index + 1))).save(SHARE / f"{name}.jpg", quality=88, optimize=True, subsampling=0)
     print(len(CARDS), "cards")
 
 

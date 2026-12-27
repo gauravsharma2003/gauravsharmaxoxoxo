@@ -16,7 +16,7 @@ export default function FunnelBar({ from, to, label }) {
   };
 
   return (
-    <>
+    <div className="proof">
       <button
         ref={ref}
         className="shift"
@@ -39,7 +39,7 @@ export default function FunnelBar({ from, to, label }) {
         <span style={{ left: `${from}%` }}>Before</span>
         <span style={{ left: `${to}%` }}>After</span>
       </div>
-      <p className="note">{label}, from {from}% to {to}%.</p>
-    </>
+      <p className="note">{label}: from {from}% to {to}%, in eight months.</p>
+    </div>
   );
 }

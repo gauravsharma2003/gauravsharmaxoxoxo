@@ -5,19 +5,22 @@ const caseStudies = [
     title: "Defence HQ, a Live Map of World Conflicts",
     metaTitle: "Defence HQ AI Product Case Study | Gaurav Sharma",
     metaDescription:
-      "How Gaurav Sharma built Defence HQ for The Times of India: an AI platform that finds conflicts around the world and shows them on a live map.",
+      "How Gaurav Sharma built Defence HQ, a live map of world conflicts for The Times of India, in three days. The first estimate was two months.",
     summary:
       "For people who love geopolitics: the world's conflicts, as dots on one map.",
     role: "Associate Product Consultant, Times Internet",
     link: { href: "https://timesofindia.indiatimes.com/defence/war-room", label: "See Defence HQ live" },
+    picture: "/assets/images/defence-hq-tile.webp",
     image: {
       src: "/assets/images/defence-hq.webp",
       height: 1029,
       alt: "A globe with markers for live events, and switches for conflicts, events, routes, military and pipelines",
       note: "The live map. © MapTiler © OpenStreetMap contributors",
     },
+    metric: "Live in 7 days",
+    proof: { number: "7 days", picture: "pace", caption: "Drawn to scale, next to the first estimate of two months." },
     outcome:
-      "I built it myself, with AI-assisted development. It went live on The Times of India in February 2026.",
+      "to go live on The Times of India, in February 2026. I took it from the first idea to launch, and built it myself in three days, with AI-assisted development.",
     challenge:
       "The news tells you what happened today. If you love geopolitics, you also want to know where a conflict began, who is involved, and how it got here. That can take a lot of open tabs.",
     approach: [
@@ -25,33 +28,61 @@ const caseStudies = [
       "Designed AI agents that detect conflicts in real time, sort them by type, and sum up each event.",
       "Showed how sure we are. Each live event counts its sources, on a scale from unverified to confirmed.",
       "Added layers for live events, trade routes, military activity and gas pipelines, so readers can see what else is going on around a conflict.",
-      "Owned the whole path: the first idea, the strategy, the UX, and the version that went live.",
+      "Made it run by itself, on a low-cost grounding layer, so nobody had to update it by hand.",
     ],
+    learnings:
+      "Build it for the people who care the most. Geopolitics fans stayed: they spent 2.5 times as long with Defence HQ as readers spend with a normal article.",
   },
   {
     slug: "toi-app-games-funnel-optimization",
     category: "Engagement · Funnel design",
     metric: "18% → 65%",
-    funnel: { from: 18, to: 65, label: "Games funnel conversion in the TOI App over eight months" },
-    metricLabel: "Games funnel conversion",
+    funnel: { from: 18, to: 65, label: "Players who finish the daily game and come back" },
+    metricLabel: "Players who finish the daily game and come back",
     title: "TOI App Games Funnel Optimisation",
     metaTitle: "TOI App Games Funnel Optimisation Case Study | Gaurav Sharma",
     metaDescription:
-      "How Gaurav Sharma used data analysis and UX improvements to improve the Times of India App games funnel from 18% to 65%.",
+      "How Gaurav Sharma used data and UX changes to bring more players back to the daily game in the Times of India App: from 18% to 65% in eight months.",
     summary:
-      "People found the games in the Times of India App. Most of them never started one.",
+      "People tried the games in the Times of India App. Most of them didn't come back.",
     role: "Associate Product Consultant, Times Internet",
     outcome:
-      "The games funnel went from 18% to 65% in eight months.",
+      "Players who finish the daily game and come back went from 18% to 65% in eight months.",
     challenge:
-      "There was a clear leak between finding the games and starting one. My job was to learn where people dropped off, and to give them a more direct way in.",
+      "A daily game only works if people finish it, and then want the next one. We lost most of them on the way. My job was to learn where they dropped off, and to make it easier to stay.",
     approach: [
-      "Followed the funnel step by step to find the biggest leaks.",
-      "Redesigned the entry points in the app, so the games were easier to find and to enter.",
-      "Added new games, made the navigation simpler, and kept improving the path from the first tap to the first move.",
+      "Followed the data step by step to find the biggest leaks.",
+      "Changed the UI and the UX across the games, with new games and simpler navigation.",
+      "Created a widget that made it easier to get into a game.",
+      "Smoothed the whole loop: play, finish, and come back for the next one.",
     ],
     learnings:
       "I stopped asking for “more engagement” and started asking where people drop off. That question gave us things to fix.",
+  },
+  {
+    slug: "whos-that-ipl-game",
+    category: "Games · A failure",
+    title: "Who's That, an IPL Game That Failed",
+    metaTitle: "Who's That, an IPL Game That Failed | Gaurav Sharma",
+    metaDescription:
+      "Gaurav Sharma on a Times of India cricket game that failed in the IPL season: what the team rushed, what the numbers and players said, and what they learned.",
+    summary:
+      "We wanted to be part of the IPL hype, so we rushed out a game. People didn't enjoy it.",
+    role: "Part of the games team, Times Internet",
+    jersey: true,
+    outcome:
+      "It failed badly. Try one, and you'll see why.",
+    headings: ["The idea", "What went wrong"],
+    challenge:
+      "It was IPL season, and we wanted a game that matched the mood. You saw the colour and the number of a player's jersey, and you had three guesses to type the name.",
+    approach: [
+      "We rushed it to catch the hype, and never asked the simple question: will our players like this?",
+      "We assumed too much. Almost nobody remembers that many names from a colour and a number.",
+      "The numbers showed a lot of friction. A player told us why: a game should take stress away, and playing this one again felt like more of it.",
+      "It was hard on us too. Making a new one for every day took a lot of work.",
+    ],
+    learnings:
+      "A daily game has to be easy to enjoy, and easy for the team to make again tomorrow. This one was neither. We should have asked a few players before we built it.",
   },
   {
     slug: "consumer-app-retention",

@@ -2,10 +2,13 @@ import Link from "next/link";
 import SEO from "../../components/SEO";
 import Go from "../../components/Go";
 import FunnelBar from "../../components/FunnelBar";
+import Proof from "../../components/Proof";
+import Jersey from "../../components/Jersey";
 import assetUrl from "../../asset-url";
 import caseStudies from "../../case-study-data";
 
 export default function CaseStudy({ study, nextStudy }) {
+  const [problem, work] = study.headings || ["The problem", "What I did"];
   const next = nextStudy ? <Go href={`/case-studies/${nextStudy.slug}`}>Next: {nextStudy.title}</Go> : <Go href="/experience">See my full experience</Go>;
 
   return (
@@ -17,7 +20,8 @@ export default function CaseStudy({ study, nextStudy }) {
           <h1>{study.title}</h1>
           <p>{study.summary}</p>
           {study.funnel ? <FunnelBar {...study.funnel} /> : study.metric && <p className="big">{study.metric}</p>}
-          {!study.funnel && <p><b>{study.outcome}</b></p>}
+          {study.proof ? <Proof {...study.proof}>{study.outcome}</Proof> : !study.funnel && <p><b>{study.outcome}</b></p>}
+          {study.jersey && <Jersey />}
           <p className="note">My role: {study.role}</p>
           {study.link && <Go href={study.link.href}>{study.link.label}</Go>}
           {study.image && (
@@ -28,11 +32,11 @@ export default function CaseStudy({ study, nextStudy }) {
           )}
         </header>
         <section className="sec role green" data-color="green">
-          <h2>The problem</h2>
+          <h2>{problem}</h2>
           <p>{study.challenge}</p>
         </section>
         <section className="sec role green" data-color="green">
-          <h2>What I did</h2>
+          <h2>{work}</h2>
           <ul className="points">{study.approach.map((item) => <li key={item}>{item}</li>)}</ul>
           {!study.learnings && next}
         </section>

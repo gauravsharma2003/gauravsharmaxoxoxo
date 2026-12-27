@@ -39,7 +39,7 @@ export default function useClickSounds() {
       idle = setTimeout(() => context.suspend(), 10000);
     };
     // The music bars play their own notes.
-    const find = (event) => !event.target.closest(".bars, .under") && event.target.closest("a, button");
+    const find = (event) => !event.target.closest(".bars, .bars + .under") && event.target.closest("a, button");
 
     const down = (event) => {
       pressed = event.pointerType === "mouse" && event.button === 0 && find(event);

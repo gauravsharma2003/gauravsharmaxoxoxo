@@ -1,29 +1,43 @@
 import Link from "next/link";
 import SEO from "../../components/SEO";
 import Mark from "../../components/Mark";
+import { Shirt } from "../../components/Jersey";
+import assetUrl from "../../asset-url";
 import caseStudies from "../../case-study-data";
+
+const Tiles = ({ studies, Title }) => (
+  <div className="tiles">
+    {studies.map(({ slug, picture, image, jersey, metric, funnel, title, summary }) => (
+      <Link href={`/case-studies/${slug}`} key={slug} prefetch={false}>
+        <a className="tile">
+          {picture && <img src={assetUrl(picture)} width="1600" height="1000" alt={image.alt} />}
+          {jersey && <Shirt />}
+          {metric && <strong>{metric.replace(" → ", " to ")}</strong>}
+          {funnel && <i className="meter" style={{ "--from": funnel.from, "--to": funnel.to }} />}
+          <Title>{title}</Title>
+          <p>{summary}</p>
+        </a>
+      </Link>
+    ))}
+  </div>
+);
 
 export default function CaseStudies() {
   return (
     <main id="main" tabIndex="-1">
       <SEO
         title="Product Management Case Studies | Gaurav Sharma"
-        desc="Product case studies by Gaurav Sharma: Defence HQ, the Times of India App games funnel, app retention, homepage redesign, personalisation and ET Markets."
+        desc="Product case studies by Gaurav Sharma: Defence HQ, the Times of India App games funnel, an IPL game that failed, app retention, personalisation and more."
       />
       <section className="sec hero green" data-color="green">
         <h1>Product case studies</h1>
-        <p>Six pieces of work from my time at Times Internet. Each one is a short read: <Mark>the problem, what I did, and what came of it</Mark>.</p>
-        <div className="tiles">
-          {caseStudies.map(({ slug, metric, title, summary }) => (
-            <Link href={`/case-studies/${slug}`} key={slug} prefetch={false}>
-              <a className="tile">
-                {metric && <strong>{metric.replace(" → ", " to ")}</strong>}
-                <h2>{title}</h2>
-                <p>{summary}</p>
-              </a>
-            </Link>
-          ))}
-        </div>
+        <p>Seven pieces of work from my time at Times Internet, including one that failed. Each one is a short read: <Mark>the problem, what I did, and what came of it.</Mark></p>
+        <Tiles studies={caseStudies.slice(0, 4)} Title="h2" />
+      </section>
+      <section className="sec green" data-color="green">
+        <h2>Bigger team projects</h2>
+        <p>Larger changes to the Times of India App, made together with other teams.</p>
+        <Tiles studies={caseStudies.slice(4)} Title="h3" />
       </section>
     </main>
   );

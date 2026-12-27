@@ -3,6 +3,20 @@ import SEO from "../../components/SEO";
 import Mark from "../../components/Mark";
 import projectData from "../../project-data";
 
+const Tiles = ({ projects, name, Title }) => (
+  <div className={name}>
+    {projects.map(({ link, img, alt, title, miniDesc }, index) => (
+      <Link href={`/projects/${link}`} key={link} prefetch={false}>
+        <a className="tile">
+          <img src={img} width="1600" height="1000" alt={alt} loading={name === "tiles" && !index ? undefined : "lazy"} decoding="async" />
+          <Title>{title}</Title>
+          {name === "tiles" && <p>{miniDesc}</p>}
+        </a>
+      </Link>
+    ))}
+  </div>
+);
+
 export default function Projects() {
   return (
     <main id="main" tabIndex="-1">
@@ -12,19 +26,14 @@ export default function Projects() {
       />
       <section className="sec hero orange" data-color="orange">
         <h1>Things I&apos;ve built</h1>
-        <p>Some of these make a day a little easier. Some were just <Mark>a good excuse to learn something</Mark>. I like both kinds.</p>
+        <p>Some of these make a day a little easier. Some were just <Mark>a good excuse to learn something.</Mark> I like both kinds.</p>
         <p>Start with Wavify, and turn your sound on.</p>
-        <div className="tiles">
-          {projectData.map(({ link, img, alt, title, miniDesc }, index) => (
-            <Link href={`/projects/${link}`} key={link} prefetch={false}>
-              <a className="tile">
-                <img src={img} width="1600" height="1000" alt={alt} loading={index ? "lazy" : undefined} decoding="async" />
-                <h2>{title}</h2>
-                <p>{miniDesc}</p>
-              </a>
-            </Link>
-          ))}
-        </div>
+        <Tiles projects={projectData.slice(0, 3)} name="tiles" Title="h2" />
+      </section>
+      <section className="sec orange" data-color="orange">
+        <h2>Earlier experiments</h2>
+        <p>Smaller projects that taught me how to build.</p>
+        <Tiles projects={projectData.slice(3)} name="tiles few" Title="h3" />
       </section>
     </main>
   );

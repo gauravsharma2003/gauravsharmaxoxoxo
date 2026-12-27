@@ -19,25 +19,25 @@ export default function About() {
       </section>
       <section className="sec blue" data-color="blue">
         <h2>What I&apos;m like to work with</h2>
-        <p>I ask a lot of questions, mostly &ldquo;who is this for?&rdquo; and &ldquo;how will we know it worked?&rdquo; I like to <Mark>look at the data before I have an opinion</Mark>, and I&apos;m happy to change that opinion when the data does.</p>
+        <p>I ask a lot of questions, mostly &ldquo;who is this for?&rdquo; and &ldquo;how will we know it worked?&rdquo; I like to <Mark>look at the data before I have an opinion,</Mark> and I&apos;m happy to change that opinion when the data does.</p>
         <p>I&apos;m also easy to reach. Send me a message, and I&apos;ll get back to you.</p>
         <Go href="/experience">See my full experience</Go>
       </section>
       <section className="sec pink" data-color="pink">
         <h2>Music</h2>
-        <p>I listen to a lot of music, and I make some too. It even finds its way into my code: <Mark>two of the apps I&apos;ve built are music players</Mark>. Geet-Ify came first. Wavify is the newer one, and it blends songs like a DJ.</p>
+        <p>I listen to a lot of music, and I make some too. It even finds its way into my code: <Mark>two of the apps I&apos;ve built are music players.</Mark> Geet-Ify came first. Wavify is the newer one, and it blends songs like a DJ.</p>
         <Go href="/projects/wavify">Hear Wavify blend two songs</Go>
       </section>
       <section className="sec blue" data-color="blue">
         <h2>Clouds</h2>
-        <p>I take a lot of pictures of clouds. <Mark>This one looked back at me</Mark>.</p>
+        <p>I take a lot of pictures of clouds. <Mark>This one looked back at me.</Mark></p>
         <img className="photo" src={assetUrl("/assets/images/skies/eyes.webp")} width="1200" height="750" alt="Two orange gaps in dark evening clouds look like a pair of eyes" loading="lazy" decoding="async" />
         <p>I also built Skying, an app that tells me when the next good sky is coming.</p>
         <Go href="/projects/skying">See how Skying knows</Go>
       </section>
       <section className="sec orange" data-color="orange">
         <h2>Small apps</h2>
-        <p>I still love to program in my free time. The best projects start with something small that bothers me, and end with <Mark>an app that makes the day easier</Mark>.</p>
+        <p>I still love to program in my free time. The best projects start with something small that bothers me, and end with <Mark>an app that makes the day easier.</Mark></p>
         <Go href="/projects">See the apps I&apos;ve built</Go>
       </section>
     </main>

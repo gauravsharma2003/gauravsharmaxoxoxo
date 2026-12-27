@@ -1,0 +1,36 @@
+import { useRef } from "react";
+import useSeen from "../useSeen";
+
+// 300 dots, one for each daily case. The AI resolves 270 of them: nine of the ten rows.
+const Cases = () => (
+  <svg className="cases" viewBox="0 0 300 100" aria-hidden="true">
+    <pattern id="case" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.6" fill="#fff" /></pattern>
+    <mask id="cases"><rect width="300" height="100" fill="url(#case)" /></mask>
+    <g mask="url(#cases)"><rect width="300" height="100" /><rect className="done" width="300" height="90" /></g>
+  </svg>
+);
+
+// Three working days of eight hours, and 20 minutes on the same scale.
+const Days = () => <div className="days" aria-hidden="true">Before<i /><i /><i />Now<b>20 minutes</b></div>;
+
+// Two months, and seven days on the same scale.
+const Pace = () => <div className="days" aria-hidden="true">The estimate<i />The real time<b style={{ "--w": "11.7%" }}>7 days</b></div>;
+
+const pictures = { cases: Cases, days: Days, pace: Pace };
+
+export default function Proof({ role, number, picture, caption, children }) {
+  const ref = useRef(null);
+  useSeen(ref);
+  const Picture = pictures[picture];
+  return (
+    <div className="proof" ref={ref}>
+      {role && <span className={role.organization === "Paytm" ? "logo full" : "logo"}>
+        <img src={role.icon} width={role.iconSize[0]} height={role.iconSize[1]} alt={role.organization} loading="lazy" decoding="async" />
+      </span>}
+      <p className="big">{number}</p>
+      <p>{children}</p>
+      <Picture />
+      <p className="note">{caption}</p>
+    </div>
+  );
+}

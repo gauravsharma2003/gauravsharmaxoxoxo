@@ -83,11 +83,10 @@ export default function CareerPath() {
       </div>
       <div className="ends"><span>July 2024</span><span className="hint">Tap a step</span><span>Now</span></div>
       <ol className="roles">
-        {roles.map(({ position, organization, date, short }, index) => (
-          <li key={position + organization} data-on={index === current}>
-            <b>{position}, {organization}</b>
+        {roles.map(({ id, position, organization, date }, index) => (
+          <li key={id} data-on={index === current}>
+            <b><a href={`#${id}`}>{position}, {organization}</a></b>
             <span>{date}</span>
-            {short}
           </li>
         ))}
       </ol>

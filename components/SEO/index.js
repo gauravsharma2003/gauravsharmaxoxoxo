@@ -83,7 +83,8 @@ export default function SEO({ title, desc, isProfile = false, isArticle = false 
       <meta property="og:site_name" content="Gaurav Sharma" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" itemProp="image" content={imageUrl} />
+      <meta property="og:image" content={imageUrl} />
+      <meta itemProp="image" content={imageUrl} />
       <meta property="og:image:type" content="image/jpeg" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
