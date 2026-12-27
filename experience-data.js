@@ -37,7 +37,7 @@ const experienceData = [
     months: 3,
     lead: "This was my third role at Times Internet, where I started as an intern in July 2024. I owned the requirements, roadmap priorities and success metrics, and worked on them with engineering, editorial and business.",
     number: "+50%",
-    result: "web video revenue, after I used AI to match each video with the right articles.",
+    result: "web video revenue, after I used AI embeddings to match each video with the right articles.",
     points: [
       "I led the work on discovery and personalisation across TOI One (Times of India), ET Markets and ET News, to keep the readers we were losing on their very first day.",
       "I built products with LLMs, embeddings and RAG, for content, conversations and editorial automation.",

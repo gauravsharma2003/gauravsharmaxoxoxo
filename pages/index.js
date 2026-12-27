@@ -50,7 +50,7 @@ export default function Home() {
           <Proof role={timesInternet} about number="2 million" picture="days" caption="Drawn to scale. One grey bar is one person&apos;s working day.">
             people get a daily newsletter that runs on an AI system that I built. A full day of work for three people became 20&nbsp;minutes of review.
           </Proof>
-          <p>At Times Internet, I also used AI to match each video with the right articles, and <Mark>web video revenue grew by 50%.</Mark></p>
+          <p>At Times Internet, I also used AI embeddings to match each video with the right articles, and <Mark>web video revenue grew by 50%.</Mark></p>
           <Go href="/experience">See my full experience</Go>
         </section>
 

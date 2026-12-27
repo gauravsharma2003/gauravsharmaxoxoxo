@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Swap from "../Swap";
 
 // Phosphor icons, fill weight: "question" and "shield-check".
 const fares = [
@@ -29,7 +30,7 @@ export default function Fares() {
       <div className="pick">
         {fares.map((fare) => <button key={fare.price} type="button" aria-pressed={chosen === fare} onClick={() => setChosen(fare)}><Fare {...fare} /></button>)}
       </div>
-      <p aria-live="polite">{chosen ? chosen.reply : "Tap one, and I'll tell you what the people I talked to said."}</p>
+      <Swap shown={fares.indexOf(chosen) + 1} texts={["Tap one, and I'll tell you what the people I talked to said.", ...fares.map(({ reply }) => reply)]} />
       <p className="note">An example. I made up the two prices.</p>
     </div>
   );

@@ -20,9 +20,9 @@ const caseStudies = [
       "A daily game only works if people finish it, and then want the next one. We lost most of them on the way.",
     approach: [
       "Followed the data step by step, and found the two biggest leaks: the games listing page, and the congrats screen after a game.",
-      "Polished the games listing page, down to a single pixel that caused a problem.",
-      "Removed 10 pixels of wasted space on the congrats screen, so that there was room for widgets that give people a reason to play again.",
-      "Added new games, simpler navigation, and a widget that made it easier to get into a game.",
+      "Changed the games listing page so that games were easier to find, down to a single pixel that caused a problem. That improved the top of the funnel: more people got into a game.",
+      "Removed 10 pixels of wasted space on the congrats screen, to make room for a widget that led to the next game without breaking the loop. That raised repeat play.",
+      "Added new games and simpler navigation.",
       "Brought in new players when the leaks were fixed.",
     ],
     learnings:

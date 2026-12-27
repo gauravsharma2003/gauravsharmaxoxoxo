@@ -10,35 +10,40 @@ const icons = {
 
 const trips = [
   { say: "Get me to Goa on Friday morning. Window seat, please.", ask: "The cheapest morning flight with a window seat leaves at 8:10 and lands at Mopa. It's ₹5,400 in total. Shall I book it?", by: "flight", to: "Goa", facts: ["Friday, 8:10", "Seat 14A"] },
-  { say: "Two of us, by train to Jaipur, tomorrow after lunch.", ask: "The 14:05 has two seats together, for ₹1,640. Shall I book them?", by: "train", to: "Jaipur", facts: ["Tomorrow, 14:05", "2 seats"] },
-  { say: "A night bus to Rishikesh on Saturday. Just me.", ask: "One leaves at 22:30, for ₹950. Shall I book it?", by: "bus", to: "Rishikesh", facts: ["Saturday, 22:30", "1 seat"] },
+  { say: "Two of us, by train to Jaipur, tomorrow after lunch.", ask: "The 14:05 has two seats together and gets you there before dinner. It's ₹1,640 for both. Shall I book them?", by: "train", to: "Jaipur", facts: ["Tomorrow, 14:05", "2 seats"] },
+  { say: "A night bus to Rishikesh on Saturday. Just me this time.", ask: "The most comfortable one leaves at 22:30 and arrives before sunrise. It's ₹950 in total. Shall I book it?", by: "bus", to: "Rishikesh", facts: ["Saturday, 22:30", "1 seat"] },
 ];
 
 export default function Voice() {
   const ref = useRef(null);
   const [index, setIndex] = useState(0);
   useSeen(ref);
-  const { say, ask, by, to, facts } = trips[index];
-  const words = say.split(" ");
 
   return (
     <>
-      <div className="talk" ref={ref} style={{ "--n": words.length }} aria-live="polite">
-        {/* The key starts the scene again for each sentence. */}
-        <p className="said" key={say}>
-          <span className="wave" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-          {words.map((word, i) => <span key={i} style={{ "--i": i }}>{word} </span>)}
-        </p>
-        <p className="asks" key={ask}>{ask}</p>
-        <p className="said yes" key={`yes ${to}`}>Yes, please.</p>
-        <div className="ticket" key={to}>
-          <p>
-            <b>Delhi</b>
-            <span className="way"><svg viewBox="0 0 256 256" role="img" aria-label={`to, by ${by},`}><path d={icons[by]} /></svg></span>
-            <b>{to}</b>
-          </p>
-          <p>{facts.map((fact) => <span key={fact}>{fact}</span>)}<strong>Booked</strong></p>
-        </div>
+      <div className="talk" ref={ref} aria-live="polite">
+        {/* All trips share one grid cell, so the box always has the height of the longest one. A new key starts the scene again. */}
+        {trips.map(({ say, ask, by, to, facts }, trip) => {
+          const words = say.split(" ");
+          return (
+            <div className="trip" key={`${to} ${trip === index}`} data-on={trip === index || undefined} style={{ "--n": words.length }}>
+              <p className="said">
+                <span className="wave" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+                {words.map((word, i) => <span key={i} style={{ "--i": i }}>{word} </span>)}
+              </p>
+              <p className="asks">{ask}</p>
+              <p className="said yes">Yes, please.</p>
+              <div className="ticket">
+                <p>
+                  <b>Delhi</b>
+                  <span className="way"><svg viewBox="0 0 256 256" role="img" aria-label={`to, by ${by},`}><path d={icons[by]} /></svg></span>
+                  <b>{to}</b>
+                </p>
+                <p>{facts.map((fact) => <span key={fact}>{fact}</span>)}<strong>Booked</strong></p>
+              </div>
+            </div>
+          );
+        })}
       </div>
       <div className="under talk-under">
         <button type="button" onClick={() => setIndex((index + 1) % trips.length)}>Try another trip</button>
