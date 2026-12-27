@@ -1,12 +1,12 @@
 import { useRef } from "react";
 import useSeen from "../useSeen";
 
-// 300 dots, one for each daily case. The AI resolves 270 of them: nine of the ten rows.
+// Nine of the ten rows take the color. The picture shows the share, not the number of cases.
 const Cases = () => (
-  <svg className="cases" viewBox="0 0 300 100" aria-hidden="true">
+  <svg className="cases" viewBox="0 0 240 100" aria-hidden="true">
     <pattern id="case" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.6" fill="#fff" /></pattern>
-    <mask id="cases"><rect width="300" height="100" fill="url(#case)" /></mask>
-    <g mask="url(#cases)"><rect width="300" height="100" /><rect className="done" width="300" height="90" /></g>
+    <mask id="cases"><rect width="240" height="100" fill="url(#case)" /></mask>
+    <g mask="url(#cases)"><rect width="240" height="100" /><rect className="done" width="240" height="90" /></g>
   </svg>
 );
 

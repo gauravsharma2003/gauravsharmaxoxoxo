@@ -1,6 +1,6 @@
 # Gaurav Sharma
 
-> Portfolio of Gaurav Sharma, an Associate Product Manager at Paytm building voice AI agents and MCPs for travel booking, with previous product experience at Times Internet. When needed, he also works as a forward deployed engineer and builds the version that goes live, at both companies. Based in Delhi, India.
+> Portfolio of Gaurav Sharma, an Associate Product Manager at Paytm building voice AI agents, personalisation, natural language search, AI content pipelines and MCPs for travel booking, with previous product experience at Times Internet. When needed, he also works as a forward deployed engineer and builds the version that goes live, at both companies. Based in Delhi, India.
 
 This site presents Gaurav's product experience, selected product-management case studies, software projects, resume, and contact information. The case studies describe his work and outcomes; project pages describe personal and portfolio software projects.
 

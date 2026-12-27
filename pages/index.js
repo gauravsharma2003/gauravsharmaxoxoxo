@@ -43,7 +43,7 @@ export default function Home() {
           <p>At Paytm, I&apos;m building Checkin. You say where you want to go, and an AI agent <Mark>takes you all the way to a booked ticket.</Mark></p>
           <Voice />
           <p>I also run its evals, which is a polite way of saying that I look for its mistakes before travellers find them. I&apos;m also working on a way to book straight from Claude, ChatGPT, Grok or Muse.</p>
-          <Proof role={paytm} number="90%" picture="cases" caption="One dot for each case in a day. Only the last row needs our support team.">
+          <Proof role={paytm} number="90%" picture="cases" caption="Nine rows out of ten need no help from our support team.">
             of daily travel disruptions are resolved by an automation that I built with AI. It takes care of the ticket, and updates the traveller by email and WhatsApp.
           </Proof>
           <Proof role={timesInternet} number="2 million" picture="days" caption="Drawn to scale. One gray bar is one person&apos;s working day.">
