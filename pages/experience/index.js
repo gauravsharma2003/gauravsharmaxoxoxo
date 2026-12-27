@@ -11,11 +11,11 @@ export default function Experience() {
     <main id="main" tabIndex="-1">
       <SEO
         title="Experience and Resume | Gaurav Sharma, Associate Product Manager"
-        desc="Gaurav Sharma's product management experience at Paytm and Times Internet: voice AI agents, MCPs, evals, retention and funnels. Includes his resume."
+        desc="Gaurav Sharma’s product management experience at Paytm and Times Internet: voice AI agents, MCPs, evals, retention and funnels. Includes his resume."
       />
       <section className="sec hero blue" data-color="blue">
         <h1>My experience, so far</h1>
-        <p>I started as an intern at Times Internet. Now, at Paytm, I own the roadmap for an app where <Mark>an AI agent books your trip by voice.</Mark></p>
+        <p>I started as an intern at Times Internet. Now, at Paytm, <Mark>I own the roadmap</Mark> for an app where an AI agent books your trip by voice.</p>
         <CareerPath />
         <Go href={assetUrl("/assets/resume/Gaurav.pdf")} download="Gaurav-Sharma-Resume.pdf">Download my resume (PDF)</Go>
       </section>
@@ -45,7 +45,7 @@ export default function Experience() {
 
       <section className="sec blue" data-color="blue">
         <h2>Education</h2>
-        <p>B.Tech in Information Technology, Guru Gobind Singh Indraprastha University, 2022 to 2026. I started in product in July 2024, while I was still studying. I also led my college&apos;s innovation council, for students who had an idea and needed a first step.</p>
+        <p>B.Tech in Information Technology, Guru Gobind Singh Indraprastha University, 2022 to 2026. I started in product in July 2024, while I was still studying. I also led my college&rsquo;s innovation council, for students who had an idea and needed a first step.</p>
       </section>
       <section className="sec blue" data-color="blue">
         <h2>Awards and nice moments</h2>
@@ -59,7 +59,7 @@ export default function Experience() {
       </section>
       <section className="sec blue" data-color="blue">
         <h2>Tools I reach for</h2>
-        <p><Mark>Claude Code,</Mark> when it&apos;s quicker to build the idea than to explain it. MCP servers, to connect AI agents to the tools they need. Langfuse, to see what an agent really did, and Cekura, to test it before people talk to it.</p>
+        <p><Mark>Claude Code,</Mark> when it&rsquo;s quicker to build the idea than to explain it. MCP servers, to connect AI agents to the tools they need. Langfuse, to see what an agent really did, and Cekura, to test it before people talk to it.</p>
         <p>For answers: SQL, GA4, Metabase, Looker Studio and Microsoft Clarity. To get everyone on the same page: Figma and Jira.</p>
         <Go href="/case-studies">Read my case studies</Go>
       </section>

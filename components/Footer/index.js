@@ -18,7 +18,7 @@ export default function Footer() {
       {/* The home page ends with the same links. */}
       {asPath !== "/" && (
         <section aria-label="Get in touch">
-          <p><b>Gaurav Sharma</b>, Associate Product Manager at Paytm, based in Delhi. If you&apos;re hiring, or just curious, say hello.</p>
+          <p><b>Gaurav Sharma</b>, Associate Product Manager at Paytm, based in Delhi. If you&rsquo;re hiring, or just curious, say hello.</p>
           <ul>
             <li><a href="mailto:sharmagauravxo@gmail.com">Email me</a></li>
             <li><a href="https://www.linkedin.com/in/gauravsharma2003/" target="_blank" rel="noopener">LinkedIn</a></li>

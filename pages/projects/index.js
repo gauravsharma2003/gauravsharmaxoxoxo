@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SEO from "../../components/SEO";
 import Mark from "../../components/Mark";
-import { Arrow } from "../../components/Go";
+import { WithArrow } from "../../components/Go";
 import projectData from "../../project-data";
 
 const Tiles = ({ projects, name, Title }) => (
@@ -10,7 +10,7 @@ const Tiles = ({ projects, name, Title }) => (
       <Link href={`/projects/${link}`} key={link} prefetch={false}>
         <a className="tile">
           <img src={img} width="1600" height="1000" alt={alt} loading={name === "tiles" && !index ? undefined : "lazy"} decoding="async" />
-          <Title>{title}{"\u00a0"}<Arrow /></Title>
+          <Title><WithArrow text={title} /></Title>
           {name === "tiles" && <p>{miniDesc}</p>}
         </a>
       </Link>
@@ -26,7 +26,7 @@ export default function Projects() {
         desc="Apps by Gaurav Sharma: the Wavify music player, the Skying sunset forecast, This Day That Year, an online store and more, with source code."
       />
       <section className="sec hero orange" data-color="orange">
-        <h1>Things I&apos;ve built</h1>
+        <h1>Things I&rsquo;ve built</h1>
         <p>Some of these make a day a little easier. Some were just <Mark>a good excuse to learn something.</Mark> I like both kinds.</p>
         <p>Start with Wavify, and turn your sound on.</p>
         <Tiles projects={projectData.slice(0, 3)} name="tiles" Title="h2" />

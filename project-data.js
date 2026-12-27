@@ -28,25 +28,25 @@ const projectData = [
   },
   {
     title: "Skying",
-    miniDesc: "It tells you if tonight's sky is worth going outside for.",
+    miniDesc: "It tells you if tonight’s sky is worth going outside for.",
     website: "https://skyingg.gauravsharma.cc/",
     github: "https://github.com/gauravsharma2003/skying",
     img: assetUrl("/assets/images/projects/skying.webp"),
     link: "skying",
     tech: ["JavaScript", "HTML", "CSS", "Cloudflare Workers", "Open-Meteo", "SunCalc"],
-    desc: "I love taking pictures of skies and clouds, so I wanted to know when a good sky was on its way. Skying tells me. Search for a place, and it scores tonight's sunset out of 100, gives you the reason, and shows the best time to go out. You can also see the whole week ahead.",
+    desc: "I love taking pictures of skies and clouds, so I wanted to know when a good sky was on its way. Skying tells me. Search for a place, and it scores tonight’s sunset out of 100, gives you the reason, and shows the best time to go out. You can also see the whole week ahead.",
     alt: "Skying gives the sunset in Bengaluru 91 out of 100, on a computer and on a phone",
     sections: [
       {
-        title: "Skies I've caught",
+        title: "Skies I’ve caught",
         text: "I took all four of these. With Skying, I have a better idea of when to look up.",
         skies: true,
       },
       {
         title: "How it decides",
-        text: "Some high cloud is good news, because it catches the colour. Low cloud is bad news, because it hides the horizon. Skying weighs both, adds the visibility, rain and humidity around sunset, and turns it all into one number. It's a forecast, so it can be wrong.",
+        text: "Some high cloud is good news, because it catches the colour. Low cloud is bad news, because it hides the horizon. Skying weighs both, adds the visibility, rain and humidity around sunset, and turns it all into one number. It’s a forecast, so it can be wrong.",
         img: assetUrl("/assets/images/projects/skying-week.webp"),
-        alt: "A score for each of the next seven sunsets, with the cloud, visibility and rain behind today's score",
+        alt: "A score for each of the next seven sunsets, with the cloud, visibility and rain behind today’s score",
       },
     ],
   },
@@ -58,7 +58,7 @@ const projectData = [
     img: assetUrl("/assets/images/projects/this-day-that-year.webp"),
     link: "this-day-that-year",
     tech: ["Next.js", "React", "TypeScript", "Cloudflare Workers", "Wikipedia API"],
-    desc: "Open it, and you get one story that happened on today's date, a few years or a few thousand years ago. It checks the date where you are, so nobody gets yesterday's story. Every date has its own page, with more than 4,000 moments in total.",
+    desc: "Open it, and you get one story that happened on today’s date, a few years or a few thousand years ago. It checks the date where you are, so nobody gets yesterday’s story. Every date has its own page, with more than 4,000 moments in total.",
     alt: "The page for May 10 tells the story of the first recorded sunspot, on a computer and on a phone",
     sections: [
       {
@@ -120,7 +120,7 @@ const projectData = [
       "Express",
       "MongoDB"
     ],
-    desc: "SehatSutra AI starts from one question: can AI help to lower the cost of healthcare in underserved communities? The idea is to use Gemini for real-time diagnostics and the Aptos blockchain for secure, transparent payments. It's a concept, not a finished product.",
+    desc: "SehatSutra AI starts from one question: can AI help to lower the cost of healthcare in underserved communities? The idea is to use Gemini for real-time diagnostics and the Aptos blockchain for secure, transparent payments. It’s a concept, not a finished product.",
     alt: "The SehatSutra AI home screen",
   },
   {
@@ -140,7 +140,7 @@ const projectData = [
   },
   {
     title: "Weather App",
-    miniDesc: "Type a city, get the weather. That's the whole app, and I like it that way.",
+    miniDesc: "Type a city, get the weather. That’s the whole app, and I like it that way.",
     website: "https://gauravsharma2003.github.io/My-Weather/",
     github: "https://github.com/gauravsharma2003/My-Weather",
     img: assetUrl("/assets/images/projects/weather-app.webp"),
@@ -151,7 +151,7 @@ const projectData = [
       "CSS",
       "a weather API",
     ],
-    desc: "It shows real-time weather for any place you type, with humidity and wind speed. It's plain JavaScript, HTML and CSS, and it talks to a weather API.",
+    desc: "It shows real-time weather for any place you type, with humidity and wind speed. It’s plain JavaScript, HTML and CSS, and it talks to a weather API.",
     alt: "The weather app shows 35 degrees in Delhi",
   },
   {

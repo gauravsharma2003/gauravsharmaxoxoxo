@@ -24,14 +24,14 @@ export default function Home() {
     <>
       <SEO
         title="Gaurav Sharma | Associate Product Manager at Paytm"
-        desc="Hey, I'm Gaurav Sharma, an Associate Product Manager at Paytm. I own the roadmap for a voice AI travel app. See my experience, case studies and apps."
+        desc="Hey, I’m Gaurav Sharma, an Associate Product Manager at Paytm. I own the roadmap for a voice AI travel app. See my experience, case studies and apps."
       />
       <Portrait />
       <main id="main" tabIndex="-1">
         <section className="sec hero ink" data-color="ink">
-          <h1>Hey, I&apos;m Gaurav Sharma.</h1>
-          <p>I&apos;m an Associate Product Manager at Paytm, building AI agents that book your tickets while you just talk.</p>
-          <p>I went from intern to owning a roadmap in just over two years. I find out where people get stuck, <Mark>decide what comes first,</Mark> and stay until it&apos;s fixed. In one daily game, players who finish and come back the next day went from 18% to 65%.</p>
+          <h1>Hey, I&rsquo;m Gaurav Sharma.</h1>
+          <p>I&rsquo;m an Associate Product Manager at Paytm. <Mark>I own the roadmap for Checkin,</Mark> a new travel app where an AI agent books your trip by voice.</p>
+          <p>I find out where people get stuck, decide what comes first, and stay until it&rsquo;s fixed. In one daily game, the share of players who finish and come back the next day went from 18% to 65%.</p>
           <div className="gos">
             <Go href="mailto:sharmagauravxo@gmail.com">Say hi by email</Go>
             <Go href={assetUrl("/assets/resume/Gaurav.pdf")} download="Gaurav-Sharma-Resume.pdf">Download my resume</Go>
@@ -40,26 +40,26 @@ export default function Home() {
 
         <section className="sec blue" data-color="blue" id="experience">
           <h2>Experience</h2>
-          <p>At Paytm, I own the roadmap for Checkin, a new travel app. You say where you want to go, and an AI agent <Mark>takes you all the way to a booked ticket.</Mark></p>
+          <p>Checkin is a Paytm Travel app that we&rsquo;re still building. You say where you want to go, and an AI agent <Mark>takes you all the way to a booked ticket.</Mark></p>
           <Voice />
-          <p>I asked travellers how they book. Price drives the search, but trust decides. So the first booking has to be easy and feel safe. I write the requirements and shape the UX around that.</p>
-          <p>I also run the agent&apos;s evals, which is a polite way of saying that I look for its mistakes before travellers find them. I&apos;m also working on a way to book straight from Claude, ChatGPT, Grok or Muse.</p>
+          <p>I asked <Link href="/case-studies/how-people-book-flights" prefetch={false}><a>three people who travel a lot</a></Link> how they book. For them, price drives the search, but trust decides. So my priority is a first booking that is easy and feels safe. I write the requirements and shape the UX around that.</p>
+          <p>I also run the agent&rsquo;s evals, which is a polite way of saying that I look for its mistakes before travellers find them. And I&rsquo;m working on a way to book straight from Claude, ChatGPT, Grok or Muse.</p>
           <Proof role={paytm} about number="90%" picture="cases" caption="Nine out of ten need no help from our support team.">
-            of daily problems after a booking, such as flight disruptions, are resolved by an automation that I built with AI. It takes care of the ticket, and updates the traveller by email and WhatsApp.
+            of daily problems after a Paytm Travel booking, such as flight disruptions, are resolved by an automation that I built with AI. It takes care of the ticket, and updates the traveller by email and WhatsApp.
           </Proof>
-          <Proof role={timesInternet} about number="2 million" picture="days" caption="Drawn to scale. One grey bar is one person&apos;s working day.">
+          <Proof role={timesInternet} about number="2 million" picture="days" caption="Drawn to scale. One grey bar is one person&rsquo;s working day.">
             people get a daily newsletter that runs on an AI system that I built. A full day of work for three people became 20&nbsp;minutes of review.
           </Proof>
-          <p>At Times Internet, I also used AI embeddings to match each video with the right articles. People watched for longer, more of them reached the second ad, and <Mark>web video revenue grew by 50%.</Mark></p>
+          <p>At Times Internet, where I started as an intern, I also used AI embeddings to match each video with the right articles. People watched for longer, more of them reached the second ad, and <Mark>web video revenue grew by 50%.</Mark></p>
           <Go href="/experience">See my full experience</Go>
         </section>
 
         <section className="sec green" data-color="green" id="case-studies">
           <h2>Case studies</h2>
-          <p>Eight short stories from my work, including one failure. Let&apos;s start with the daily game in the Times of India App. Most players didn&apos;t come back. <Mark>We fixed the leaks first</Mark> and brought in new players last, so growth had to wait.</p>
+          <p>Eight short stories from my work, including one failure. Let&rsquo;s start with the daily game in the Times of India App. Most players didn&rsquo;t come back. <Mark>We fixed the leaks first</Mark> and brought in new players last, so growth had to wait.</p>
           <FunnelBar {...games.funnel} />
           <Go href={`/case-studies/${games.slug}`}>Read the games story</Go>
-          <p className="next">Then there&apos;s Defence HQ, a live map of the world&apos;s conflicts. The first estimate was two months. I built it in three days, it was live in seven, and <Mark>readers stay 2.5 times as long</Mark> as with a normal article.</p>
+          <p className="next">Then there&rsquo;s Defence HQ, a live map of the world&rsquo;s conflicts. The first estimate was two months. I built it in three days, it was live in seven, and <Mark>readers stay 2.5 times as long</Mark> as with a normal article.</p>
           <Link href={`/case-studies/${defence.slug}`} prefetch={false}>
             <a className="tile">
               <img src={assetUrl(defence.picture)} width="1600" height="1000" alt={defence.image.alt} loading="lazy" decoding="async" />
@@ -92,9 +92,9 @@ export default function Home() {
 
         <section className="sec ink" data-color="ink" id="contact">
           <h2>Say hello</h2>
-          <p>Hiring, building something, or just found a great song? <Mark>I&apos;d love to hear from you.</Mark> I&apos;m based in Delhi.</p>
+          <p>Hiring, building something, or just found a great song? <Mark>I&rsquo;d love to hear from you.</Mark> I&rsquo;m based in Delhi.</p>
           <CopyEmail />
-          <p>You&apos;ll also find me here.</p>
+          <p>You&rsquo;ll also find me here.</p>
           <Socials />
         </section>
       </main>

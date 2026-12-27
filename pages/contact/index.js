@@ -31,19 +31,19 @@ export default function Contact() {
       {state.succeeded ? (
         <section className="sec hero green" data-color="green">
           <h1 ref={title} tabIndex="-1">Got it. Thank you!</h1>
-          <p>Your message is with me, and I&apos;ll write back soon.</p>
+          <p>Your message is with me, and I&rsquo;ll write back soon.</p>
           <Go href="/">Back to the home page</Go>
         </section>
       ) : (
         <section className="sec hero pink" data-color="pink">
-          <h1>Let&apos;s talk</h1>
-          <p>Tell me what you&apos;re building, who you&apos;re hiring, or what you&apos;re stuck on. <Mark>Or just say hello.</Mark></p>
+          <h1>Let&rsquo;s talk</h1>
+          <p>Tell me what you&rsquo;re building, who you&rsquo;re hiring, or what you&rsquo;re stuck on. <Mark>Or just say hello.</Mark></p>
           <form ref={form} onSubmit={submit} action="https://formspree.io/f/mpwazwgr" method="POST">
             <label htmlFor="email">Your email</label>
             <input id="email" type="email" name="email" autoComplete="email" placeholder="you@example.com" spellCheck={false} required aria-invalid={isWrong("email")} aria-describedby="email-error" />
             <ValidationError prefix="Email" field="email" errors={state.errors} id="email-error" className="wrong" role="alert" />
             <label htmlFor="message">Your message</label>
-            <textarea id="message" name="message" placeholder="For example: You're hired! We can pay you whatever you want." required aria-invalid={isWrong("message")} aria-describedby="message-error" />
+            <textarea id="message" name="message" placeholder="For example: You’re hired! We can pay you whatever you want." required aria-invalid={isWrong("message")} aria-describedby="message-error" />
             <ValidationError prefix="Message" field="message" errors={state.errors} id="message-error" className="wrong" role="alert" />
             <ValidationError errors={state.errors} className="wrong" role="alert" />
             <button className="go" type="submit" aria-disabled={state.submitting}>
@@ -54,7 +54,7 @@ export default function Contact() {
       )}
       <section className="sec ink" data-color="ink">
         <h2>Prefer your own inbox?</h2>
-        <p>Here&apos;s my address. One tap copies it.</p>
+        <p>Here&rsquo;s my address. One tap copies it.</p>
         <CopyEmail />
       </section>
     </main>

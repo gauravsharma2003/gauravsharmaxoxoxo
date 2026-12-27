@@ -6,6 +6,12 @@ export const Arrow = () => (
   </svg>
 );
 
+// The last word and the arrow stay on one line.
+export function WithArrow({ text }) {
+  const cut = text.lastIndexOf(" ") + 1;
+  return <>{text.slice(0, cut)}<span className="keep">{text.slice(cut)}{"\u00a0"}<Arrow /></span></>;
+}
+
 export default function Go({ href, children, download }) {
   if (href.startsWith("/") && !download) {
     return (
